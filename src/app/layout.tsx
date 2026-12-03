@@ -64,6 +64,7 @@ const montserrat = Montserrat({
   subsets: ['latin'],
   variable: '--font-montserrat',
   display: 'swap',
+  preload: false,
 });
 
 const poppins = Poppins({
@@ -71,6 +72,7 @@ const poppins = Poppins({
   subsets: ['latin'],
   variable: '--font-poppins',
   display: 'swap',
+  preload: false,
 });
 
 const lora = Lora({
@@ -91,9 +93,7 @@ export default function RootLayout({
       className={`${funnelSans.variable} ${ptSans.variable} ${playfair.variable} ${instrumentSerif.variable} ${instrumentSans.variable} ${montserrat.variable} ${poppins.variable} ${lora.variable}`}
     >
       <head>
-        <link rel="preconnect" href="https://pay.hub.la" />
         <link rel="dns-prefetch" href="https://pay.hub.la" />
-        <link rel="preconnect" href="https://s.mariananails.com.br" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://s.mariananails.com.br" />
       </head>
       <body className="min-h-screen bg-[#0a0a0a]">
@@ -139,13 +139,6 @@ export default function RootLayout({
           }}
         />
 
-        {/* Google Tag Manager (Stape Custom Loader) - adiado para não impactar LCP/TBT */}
-        <Script
-          id="gtm-script"
-          src="https://s.mariananails.com.br/3iaeewkrfsnp.js?7=GQpOISYmWjU0KkcuIj9PQwZTQUhDTRMLTQMSFBsKGQQeDxoKAUUUCh1AERQ%3D"
-          strategy="lazyOnload"
-        />
-
         {/* Google tag (gtag.js) - GA4 (fila dataLayer imediata, script carregado após load) */}
         <Script
           id="ga4-config"
@@ -162,17 +155,51 @@ export default function RootLayout({
             `,
           }}
         />
-        <Script
-          id="ga4-script"
-          src="https://www.googletagmanager.com/gtag/js?id=G-D92MV0VYXM"
-          strategy="lazyOnload"
-        />
 
-        {/* Hotjar / Contentsquare Tracking - carregado somente em idle pós-load para evitar TBT */}
+        {/* Carregamento adiado de GTM, GA4 e Contentsquare: dispara na 1ª interação ou após idle pós-load para não bloquear LCP/TBT */}
         <Script
-          id="contentsquare-script"
-          src="https://t.contentsquare.net/uxa/8736e3ed49401.js"
-          strategy="lazyOnload"
+          id="deferred-third-party"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                var trackingLoaded = false;
+                var csLoaded = false;
+                function injectScript(src) {
+                  var s = document.createElement('script');
+                  s.src = src;
+                  s.async = true;
+                  document.head.appendChild(s);
+                }
+                function loadTracking() {
+                  if (trackingLoaded) return;
+                  trackingLoaded = true;
+                  ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function(evt) {
+                    window.removeEventListener(evt, loadTracking);
+                  });
+                  injectScript('https://s.mariananails.com.br/3iaeewkrfsnp.js?7=GQpOISYmWjU0KkcuIj9PQwZTQUhDTRMLTQMSFBsKGQQeDxoKAUUUCh1AERQ%3D');
+                  injectScript('https://www.googletagmanager.com/gtag/js?id=G-D92MV0VYXM');
+                }
+                function loadContentsquare() {
+                  if (csLoaded) return;
+                  csLoaded = true;
+                  injectScript('https://t.contentsquare.net/uxa/8736e3ed49401.js');
+                }
+                function scheduleAfterLoad() {
+                  ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function(evt) {
+                    window.addEventListener(evt, loadTracking, { passive: true, once: true });
+                  });
+                  setTimeout(loadTracking, 3500);
+                  setTimeout(loadContentsquare, 4500);
+                }
+                if (document.readyState === 'complete') {
+                  scheduleAfterLoad();
+                } else {
+                  window.addEventListener('load', scheduleAfterLoad, { once: true });
+                }
+              })();
+            `,
+          }}
         />
       </body>
     </html>

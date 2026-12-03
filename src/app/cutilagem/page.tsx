@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import Image from 'next/image';
 import { UrgencyHeader, CTAButtonWithParams, ModuleGallery } from './components';
 
@@ -8,13 +8,6 @@ import { UrgencyHeader, CTAButtonWithParams, ModuleGallery } from './components'
 const PRECO_PARCELADO = "12,38";
 const PRECO_AVISTA = "34,90";
 const PARCELAS = "3x";
-
-const CTA_FALLBACK = (
-    <div className="flex items-center justify-between gap-3 w-full min-h-[56px] bg-gradient-to-b from-[#00C863] to-[#00994B] text-white font-extrabold text-[13px] sm:text-[15px] py-3.5 px-5 sm:px-7 rounded-xl border-t border-[#5EEAD4]/40 uppercase tracking-[0.06em] font-[family-name:var(--font-inter-cutilagem)]">
-        <span className="flex-1 text-center pl-6 sm:pl-8">QUERO DOMINAR A CUTILAGEM AGORA</span>
-        <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center flex-shrink-0 text-[#00994B]">→</span>
-    </div>
-);
 
 // Check Item com SVG inline no tema editorial escuro
 const CheckItem = ({ children }: { children: React.ReactNode }) => (
@@ -40,6 +33,13 @@ const ShieldIcon = () => (
 export default function CutilagemLandingPage() {
     return (
         <div className="min-h-screen overflow-x-hidden bg-[#140F0B] text-[#FAF6F0] font-[family-name:var(--font-inter-cutilagem)]">
+            <link
+                rel="preload"
+                as="image"
+                href="/images/mca/mariana-hero.avif"
+                type="image/avif"
+                fetchPriority="high"
+            />
 
             {/* ========== HEADER URGÊNCIA STICKY (ESTILO IMAGEM 2) ========== */}
             <UrgencyHeader />
@@ -72,16 +72,18 @@ export default function CutilagemLandingPage() {
                 <div className="relative z-10 max-w-xl mx-auto flex flex-col items-center text-center">
                     {/* Retrato Centralizado com fade suave na base */}
                     <div className="relative w-[248px] sm:w-[290px] md:w-[320px] mx-auto">
-                        <Image
-                            src="/images/mca/mariana-hero.webp"
-                            alt="Mariana Nails - Especialista em Cutilagem Avançada"
-                            width={640}
-                            height={640}
-                            className="relative z-10 w-full h-auto object-contain mx-auto"
-                            priority
-                            fetchPriority="high"
-                            sizes="(max-width: 639px) 248px, (max-width: 767px) 290px, 320px"
-                        />
+                        <picture>
+                            <source srcSet="/images/mca/mariana-hero.avif" type="image/avif" />
+                            <img
+                                src="/images/mca/mariana-hero.webp"
+                                alt="Mariana Nails - Especialista em Cutilagem Avançada"
+                                width={640}
+                                height={640}
+                                fetchPriority="high"
+                                decoding="sync"
+                                className="relative z-10 w-full h-auto object-contain mx-auto"
+                            />
+                        </picture>
                         <div
                             aria-hidden="true"
                             className="pointer-events-none absolute inset-x-0 bottom-0 h-24 sm:h-28 z-20 bg-gradient-to-t from-[#140F0B] via-[#140F0B]/85 to-transparent"
@@ -119,11 +121,9 @@ export default function CutilagemLandingPage() {
 
                     {/* CTA Principal */}
                     <div className="w-full max-w-md mx-auto">
-                        <Suspense fallback={CTA_FALLBACK}>
-                            <CTAButtonWithParams location="hero">
-                                QUERO DOMINAR A CUTILAGEM AGORA
-                            </CTAButtonWithParams>
-                        </Suspense>
+                        <CTAButtonWithParams location="hero">
+                            QUERO DOMINAR A CUTILAGEM AGORA
+                        </CTAButtonWithParams>
                         <p className="text-[11px] sm:text-xs text-[#9D9287] mt-3 font-[family-name:var(--font-inter-cutilagem)]">
                             De <span className="line-through">R$ 308,00</span> por {PARCELAS} de R$ {PRECO_PARCELADO} • 7 dias de garantia na Hubla
                         </p>
@@ -132,7 +132,10 @@ export default function CutilagemLandingPage() {
             </section>
 
             {/* ========== SEÇÃO CLARA ARREDONDADA: DOR + PROVA VISUAL + RESULTADOS (ESTILO IMAGEM 3) ========== */}
-            <section className="relative overflow-hidden bg-[#EFE5DA] text-[#1A1410] rounded-t-[28px] sm:rounded-t-[36px] py-14 sm:py-16 px-5">
+            <section
+                className="relative overflow-hidden bg-[#EFE5DA] text-[#1A1410] rounded-t-[28px] sm:rounded-t-[36px] py-14 sm:py-16 px-5"
+                style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 1800px' }}
+            >
                 {/* Marca d'água sutil em curvas */}
                 <svg
                     aria-hidden="true"
@@ -252,7 +255,10 @@ export default function CutilagemLandingPage() {
             </section>
 
             {/* ========== SEÇÃO ESCURA: PARA QUEM É + MÓDULOS + PREÇO (ESTILO IMAGEM 4) ========== */}
-            <section className="bg-[#140F0B] text-[#FAF6F0] py-14 sm:py-16 px-5">
+            <section
+                className="bg-[#140F0B] text-[#FAF6F0] py-14 sm:py-16 px-5"
+                style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 2200px' }}
+            >
                 <div className="max-w-3xl mx-auto">
 
                     {/* Para Quem É */}
@@ -334,11 +340,9 @@ export default function CutilagemLandingPage() {
                                 ou R$ {PRECO_AVISTA} à vista
                             </p>
 
-                            <Suspense fallback={CTA_FALLBACK}>
-                                <CTAButtonWithParams location="pricing">
-                                    SIM, QUERO COMPRAR AGORA
-                                </CTAButtonWithParams>
-                            </Suspense>
+                            <CTAButtonWithParams location="pricing">
+                                SIM, QUERO COMPRAR AGORA
+                            </CTAButtonWithParams>
 
                             <div className="flex items-center justify-center gap-2 text-[#CFC5BB] text-xs mt-4 font-[family-name:var(--font-inter-cutilagem)]">
                                 <ShieldIcon />
@@ -383,7 +387,10 @@ export default function CutilagemLandingPage() {
             </section>
 
             {/* ========== SEÇÃO FINAL CLARA COM CARD ELEVADO E FOOTER (ESTILO IMAGEM 5) ========== */}
-            <section className="bg-[#EFE5DA] text-[#1A1410] rounded-t-[28px] sm:rounded-t-[36px] pt-12 pb-10 px-5">
+            <section
+                className="bg-[#EFE5DA] text-[#1A1410] rounded-t-[28px] sm:rounded-t-[36px] pt-12 pb-10 px-5"
+                style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 700px' }}
+            >
                 <div className="relative overflow-hidden max-w-md mx-auto bg-[#F8F3ED] border border-[#E2D5C8] rounded-3xl p-7 sm:p-9 text-center shadow-sm">
                     <svg
                         aria-hidden="true"
@@ -410,11 +417,9 @@ export default function CutilagemLandingPage() {
                             Por apenas {PARCELAS} de R$ {PRECO_PARCELADO} (ou R$ {PRECO_AVISTA} à vista), você garante acesso imediato ao Manual de Cutilagem Avançada.
                         </p>
 
-                        <Suspense fallback={CTA_FALLBACK}>
-                            <CTAButtonWithParams location="footer">
-                                QUERO GARANTIR MEU ACESSO
-                            </CTAButtonWithParams>
-                        </Suspense>
+                        <CTAButtonWithParams location="footer">
+                            QUERO GARANTIR MEU ACESSO
+                        </CTAButtonWithParams>
 
                         <p className="text-[11px] text-[#6E5F53] mt-3 font-[family-name:var(--font-inter-cutilagem)]">
                             Pagamento 100% seguro via Hubla • Acesso imediato

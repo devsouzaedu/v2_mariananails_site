@@ -1,7 +1,6 @@
 "use client";
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { useSearchParams } from 'next/navigation';
 
 // ============================================
 // CONFIGURAÇÕES
@@ -92,20 +91,22 @@ export function CTAButtonWithParams({
     className?: string;
     location?: string;
 }) {
-    const searchParams = useSearchParams();
+    const [checkoutUrl, setCheckoutUrl] = useState(CHECKOUT_URL);
 
-    const paramsToAppend = new URLSearchParams();
-    for (const key of TRACKED_PARAMS) {
-        const value = searchParams.get(key);
-        if (value) {
-            paramsToAppend.set(key, value);
+    useEffect(() => {
+        const searchParams = new URLSearchParams(window.location.search);
+        const paramsToAppend = new URLSearchParams();
+        for (const key of TRACKED_PARAMS) {
+            const value = searchParams.get(key);
+            if (value) {
+                paramsToAppend.set(key, value);
+            }
         }
-    }
-
-    const queryString = paramsToAppend.toString();
-    const checkoutUrl = queryString
-        ? `${CHECKOUT_URL}${CHECKOUT_URL.includes('?') ? '&' : '?'}${queryString}`
-        : CHECKOUT_URL;
+        const queryString = paramsToAppend.toString();
+        if (queryString) {
+            setCheckoutUrl(`${CHECKOUT_URL}${CHECKOUT_URL.includes('?') ? '&' : '?'}${queryString}`);
+        }
+    }, []);
 
     const handleClick = () => {
         if (typeof window !== 'undefined') {
