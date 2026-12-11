@@ -5,8 +5,8 @@ import { UrgencyHeader, CTAButtonWithParams, ModuleGallery } from './components'
 // ============================================
 // CONFIGURAÇÕES
 // ============================================
-const PRECO_PARCELADO = "12,38";
-const PRECO_AVISTA = "34,90";
+const PRECO_PARCELADO = "34,74";
+const PRECO_AVISTA = "97,90";
 const PARCELAS = "3x";
 
 // Check Item com SVG inline no tema editorial escuro
@@ -125,7 +125,7 @@ export default function CutilagemLandingPage() {
                             QUERO DOMINAR A CUTILAGEM AGORA
                         </CTAButtonWithParams>
                         <p className="text-[11px] sm:text-xs text-[#9D9287] mt-3 font-[family-name:var(--font-inter-cutilagem)]">
-                            De <span className="line-through">R$ 308,00</span> por {PARCELAS} de R$ {PRECO_PARCELADO} • 7 dias de garantia na Hubla
+                            De <span className="line-through">R$ 308,90</span> por {PARCELAS} de R$ {PRECO_PARCELADO} • 7 dias de garantia na Hubla
                         </p>
                     </div>
                 </div>
@@ -308,7 +308,7 @@ export default function CutilagemLandingPage() {
                                         VALOR INDIVIDUAL
                                     </p>
                                     <p className="font-[family-name:var(--font-playfair-cutilagem)] text-2xl sm:text-3xl font-bold text-[#FAF6F0] line-through decoration-[#E11D48] decoration-2 tabular-nums">
-                                        R$ 308,00
+                                        R$ 308,90
                                     </p>
                                 </div>
                                 <div className="text-right">

@@ -9,7 +9,7 @@ import { getOrStartCheckoutEventId } from '@/lib/meta/metaIds';
 const CHECKOUT_URL = "https://pay.hub.la/xUBjz5PzeO78yLsUHa3y";
 const PRODUCT_NAME = "Manual de Cutilagem Avançada";
 const PRODUCT_ID = "manual-cutilagem-avancada";
-const PRODUCT_VALUE = 34.90;
+const PRODUCT_VALUE = 97.90;
 const PRODUCT_CURRENCY = "BRL";
 const TRACKED_PARAMS = [
     'fbclid',
