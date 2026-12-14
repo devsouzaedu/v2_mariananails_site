@@ -1,599 +1,503 @@
-"use client";
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Image from 'next/image';
-import Head from 'next/head';
+import { UrgencyHeader, CTAButton, WhatsAppButton, WHATSAPP_URL } from './components';
 
 // ============================================
 // CONFIGURAÇÕES
 // ============================================
-const CHECKOUT_URL = "https://hub.la/r/xxSjRNqIbWOrKe4Z8bFu";
-const WHATSAPP_URL = "https://wa.me/5511944598264?text=Oi!%20Gostaria%20de%20saber%20mais%20sobre%20o%20Curso%20Presencial%20Nail%20Designer%20em%20Barueri";
+const INVESTIMENTO = "2.500,00";
+const INVESTIMENTO_INTEIRO = "2.500";
 
-// Domingos de março de 2026
-const PROXIMAS_TURMAS = [
-    { dia: '01', mes: 'MAR', diaSemana: 'Domingo', completo: '01 de Março' },
-    { dia: '08', mes: 'MAR', diaSemana: 'Domingo', completo: '08 de Março' },
-    { dia: '15', mes: 'MAR', diaSemana: 'Domingo', completo: '15 de Março' },
-    { dia: '22', mes: 'MAR', diaSemana: 'Domingo', completo: '22 de Março' },
-    { dia: '29', mes: 'MAR', diaSemana: 'Domingo', completo: '29 de Março' },
-];
-
-// ============================================
-// COMPONENTES
-// ============================================
-
-// Botão CTA Verde - Garanta sua Vaga
-const CTAButton = ({ children, className = "" }: { children: React.ReactNode, className?: string }) => (
-    <a
-        id="btn-garanta-vaga-imersao"
-        href={CHECKOUT_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`
-      block w-full text-center
-      bg-[#22C55E] hover:bg-[#16A34A]
-      text-white font-bold text-lg md:text-xl
-      py-4 px-8 rounded-full
-      shadow-lg shadow-[#22C55E]/30
-      transition-all duration-300 transform hover:scale-[1.02]
-      uppercase tracking-wide
-      font-[family-name:var(--font-montserrat)]
-      ${className}
-    `}
-    >
-        {children}
-    </a>
-);
-
-// Botão WhatsApp
-const WhatsAppButton = ({ children, className = "" }: { children: React.ReactNode, className?: string }) => (
-    <a
-        id="btn-whatsapp-imersao"
-        href={WHATSAPP_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`
-      block w-full text-center
-      bg-[#25D366] hover:bg-[#128C7E]
-      text-white font-bold text-lg md:text-xl
-      py-4 px-8 rounded-full
-      shadow-lg shadow-[#25D366]/30
-      transition-all duration-300 transform hover:scale-[1.02]
-      uppercase tracking-wide
-      font-[family-name:var(--font-montserrat)]
-      flex items-center justify-center gap-3
-      ${className}
-    `}
-    >
-        <i className="fa-brands fa-whatsapp text-2xl"></i>
-        {children}
-    </a>
-);
-
-// Header de Urgência com Contador Integrado
-const UrgencyHeader = () => {
-    const [time, setTime] = useState({ minutes: 14, seconds: 59 });
-
-    useEffect(() => {
-        const timer = setInterval(() => {
-            setTime(prev => {
-                if (prev.seconds > 0) {
-                    return { ...prev, seconds: prev.seconds - 1 };
-                } else if (prev.minutes > 0) {
-                    return { minutes: prev.minutes - 1, seconds: 59 };
-                } else {
-                    return { minutes: 14, seconds: 59 }; // Reset
-                }
-            });
-        }, 1000);
-
-        return () => clearInterval(timer);
-    }, []);
-
-    return (
-        <div className="bg-[#8B0000] text-white py-3 px-4">
-            <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-2 sm:gap-4">
-                <span className="text-xs sm:text-sm font-bold uppercase tracking-wide">
-                    🔥 VAGAS LIMITADAS - IMERSÃO PRESENCIAL:
-                </span>
-                <div className="flex items-center gap-2">
-                    <div className="bg-black/40 px-3 py-1 rounded text-center min-w-[60px]">
-                        <span className="text-xl sm:text-2xl font-bold">{String(time.minutes).padStart(2, '0')}</span>
-                        <span className="text-[10px] block text-gray-300 uppercase">Minutos</span>
-                    </div>
-                    <span className="text-xl sm:text-2xl font-bold">:</span>
-                    <div className="bg-black/40 px-3 py-1 rounded text-center min-w-[60px]">
-                        <span className="text-xl sm:text-2xl font-bold">{String(time.seconds).padStart(2, '0')}</span>
-                        <span className="text-[10px] block text-gray-300 uppercase">Segundos</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
-};
-
-// Check Item com Font Awesome
+// Check Item com SVG inline no tema editorial escuro
 const CheckItem = ({ children }: { children: React.ReactNode }) => (
-    <li className="flex items-start gap-3 text-white/90 font-[family-name:var(--font-poppins)]">
-        <i className="fa-solid fa-check text-[#22C55E] text-lg mt-0.5"></i>
+    <li className="flex items-start gap-3 text-[#EAE0D5] text-sm sm:text-base font-[family-name:var(--font-inter-imersao)] leading-relaxed">
+        <span className="w-5 h-5 rounded-full bg-[#00B85C]/15 border border-[#00B85C]/35 flex items-center justify-center mt-0.5 flex-shrink-0">
+            <svg className="w-3 h-3 text-[#4ADE80]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path
+                    fillRule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clipRule="evenodd"
+                />
+            </svg>
+        </span>
         <span>{children}</span>
     </li>
 );
 
+const ShieldIcon = () => (
+    <svg className="w-5 h-5 text-[#4ADE80] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2L3 7v5c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5zm-1 15l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z" />
+    </svg>
+);
+
+const CRONOGRAMA_DIAS = [
+    {
+        numero: "01",
+        titulo: "Dia 1 — Domingo",
+        subtitulo: "Fundação, Estrutura & Fibra de Vidro",
+        topicos: [
+            "Preparação técnica e cuidados com a cutícula",
+            "Técnicas profissionais de alongamento",
+            "Aplicação de fibra de vidro com naturalidade",
+            "Modelagem perfeita e controle de ponto de tensão",
+        ],
+    },
+    {
+        numero: "02",
+        titulo: "Dia 2 — Segunda",
+        subtitulo: "Acabamento, Nail Art & Posicionamento",
+        topicos: [
+            "Esmaltação em gel profissional sem escorrer",
+            "Nail art tendência e técnicas de decoração",
+            "Finalização de alto padrão pronta para fotos",
+            "Como precificar seus serviços e faturar mais",
+        ],
+    },
+];
+
 // ============================================
-// PÁGINA PRINCIPAL
+// PÁGINA PRINCIPAL (Server Component)
 // ============================================
 export default function ImersaoPage() {
     return (
-        <>
-            {/* Font Awesome CDN */}
-            <Head>
-                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-                <title>Imersão Presencial Nail Designer em Barueri | Mariana Nails & Gilmara Oliver</title>
-                <meta name="description" content="Aprenda Nail Design do zero ao profissional na imersão presencial em Barueri com Mariana Nails e Gilmara Oliver. 2 dias intensivos de prática. Próximas turmas em Março!" />
-            </Head>
+        <div className="min-h-screen overflow-x-hidden bg-[#140F0B] text-[#FAF6F0] font-[family-name:var(--font-inter-imersao)]">
+            <link
+                rel="preload"
+                as="image"
+                href="/images/mca/mariana-hero.avif"
+                type="image/avif"
+                fetchPriority="high"
+            />
 
-            <div className="min-h-screen bg-[#0a0a0a] text-white font-[family-name:var(--font-poppins)]">
+            {/* ========== HEADER URGÊNCIA STICKY ========== */}
+            <UrgencyHeader />
 
-                {/* ========== HEADER URGÊNCIA COM CONTADOR ========== */}
-                <UrgencyHeader />
+            {/* ========== HERO EDITORIAL CENTRALIZADO ========== */}
+            <section className="relative overflow-hidden bg-[#140F0B] px-5 pt-3 pb-12 sm:pt-6 sm:pb-16">
+                {/* Brilho ambiente quente e arcos decorativos sutis atrás do retrato */}
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[560px] h-[420px] bg-[radial-gradient(circle_at_center,rgba(196,154,116,0.22)_0%,rgba(20,15,11,0)_70%)]"
+                />
+                <svg
+                    aria-hidden="true"
+                    viewBox="0 0 600 400"
+                    className="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 w-[480px] sm:w-[620px] h-auto text-[#C9AA8E]/20"
+                    fill="none"
+                >
+                    <path d="M70 320C120 130 330 40 530 105" stroke="currentColor" strokeWidth="1.5" />
+                    <path d="M120 345C205 165 395 110 565 185" stroke="currentColor" strokeWidth="1" />
+                </svg>
 
-                {/* ========== HERO SECTION ========== */}
-                <section className="relative px-4 py-8 md:py-12">
-                    <div className="max-w-5xl mx-auto">
+                <div className="relative z-10 max-w-xl mx-auto flex flex-col items-center text-center">
+                    {/* Retrato Centralizado com fade suave na base */}
+                    <div className="relative w-[248px] sm:w-[290px] md:w-[320px] mx-auto">
+                        <picture>
+                            <source srcSet="/images/mca/mariana-hero.avif" type="image/avif" />
+                            <img
+                                src="/images/mca/mariana-hero.webp"
+                                alt="Mariana Nails - Imersão Presencial VIP Nail Designer"
+                                width={640}
+                                height={640}
+                                fetchPriority="high"
+                                decoding="sync"
+                                className="relative z-10 w-full h-auto object-contain mx-auto"
+                            />
+                        </picture>
+                        <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 sm:h-28 z-20 bg-gradient-to-t from-[#140F0B] via-[#140F0B]/85 to-transparent"
+                        />
+                    </div>
 
-                        {/* Título do Produto */}
-                        <div className="text-center mb-8">
-                            <p className="text-[#D4AF37] text-sm md:text-base uppercase tracking-widest mb-2 font-[family-name:var(--font-poppins)]">
-                                Curso Presencial em Barueri - SP
-                            </p>
-                            <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tight text-white mb-4 font-[family-name:var(--font-montserrat)]">
-                                Imersão<br />
-                                <span className="text-4xl md:text-6xl bg-gradient-to-r from-[#D4AF37] via-[#F4E4BC] to-[#D4AF37] bg-clip-text text-transparent">Nail Designer</span>
-                            </h1>
-                            <p className="text-gray-400 text-base md:text-xl tracking-wider font-[family-name:var(--font-poppins)]">
-                                Com <strong className="text-white">Mariana Nails</strong> & <strong className="text-white">Gilmara Oliver</strong>
-                            </p>
-                        </div>
+                    {/* Pill Badge sobre a transição do retrato */}
+                    <div className="-mt-7 relative z-30 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1C1510]/90 border border-[#564436] backdrop-blur-sm shadow-md">
+                        <svg className="w-3.5 h-3.5 text-[#C9AA8E] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M12 3l2.6 5.3 5.9.8-4.2 4.1 1 5.8L12 16.2 6.7 19l1-5.8L3.5 9.1l5.9-.8L12 3z" />
+                        </svg>
+                        <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#EAE0D5] font-[family-name:var(--font-inter-imersao)]">
+                            IMERSÃO PRESENCIAL VIP • 2 DIAS EM BARUERI - SP
+                        </span>
+                    </div>
 
-                        {/* Imagem Principal + Copy */}
-                        <div className="flex flex-col md:flex-row items-center gap-8 mb-8">
-                            <div className="w-full md:w-1/2 relative flex justify-center">
-                                <div className="relative">
-                                    {/* Efeito de brilho atrás da foto */}
-                                    <div className="absolute inset-0 bg-gradient-to-r from-[#C41E3A]/30 via-[#D4AF37]/20 to-[#C41E3A]/30 blur-3xl rounded-full scale-110"></div>
-                                    <Image
-                                        src="/images/mariana_png.png"
-                                        alt="Mariana Nails - Nail Designer"
-                                        width={450}
-                                        height={500}
-                                        className="relative z-10 w-full max-w-[400px] h-auto object-contain mx-auto drop-shadow-2xl"
-                                        priority
-                                    />
-                                    {/* Badge flutuante - apenas desktop */}
-                                    <div className="hidden md:block absolute bottom-4 left-1/2 -translate-x-1/2 z-20 bg-black/80 backdrop-blur-sm border border-[#D4AF37]/50 rounded-full px-4 py-2">
-                                        <p className="text-sm text-gray-300">
-                                            <strong className="text-[#D4AF37]">2 Dias Intensivos</strong> • Domingo & Segunda
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
+                    {/* Título Principal em Playfair Display */}
+                    <h1 className="font-[family-name:var(--font-playfair-imersao)] text-[32px] leading-[1.12] sm:text-[42px] md:text-[46px] md:leading-[1.1] font-semibold text-[#FAF6F0] mt-5 mb-4 tracking-[-0.01em]">
+                        Domine o{" "}
+                        <span className="italic font-medium text-[#C9AA8E]">Nail Design</span>
+                        <br />
+                        de alto padrão em{" "}
+                        <span className="italic font-medium text-[#C9AA8E]">2 dias VIP.</span>
+                    </h1>
 
-                            <div className="w-full md:w-1/2 text-center md:text-left">
-                                <p className="text-xl md:text-2xl text-white leading-relaxed mb-6">
-                                    Domine a arte do <strong className="text-[#D4AF37]">Nail Design</strong> em uma imersão presencial de 2 dias e comece a faturar alto com suas unhas!
+                    {/* Subtítulo Editorial */}
+                    <p className="text-sm sm:text-base text-[#CFC5BB] leading-relaxed max-w-md mx-auto mb-6 font-[family-name:var(--font-inter-imersao)]">
+                        Uma imersão presencial exclusiva com{" "}
+                        <strong className="text-[#FAF6F0] font-semibold">Mariana Nails &amp; Gilmara Oliver</strong>{" "}
+                        (Domingo e Segunda) com acompanhamento próximo, prática real, material e certificado inclusos — por{" "}
+                        <strong className="text-[#FAF6F0] font-semibold">R$ {INVESTIMENTO}</strong>.
+                    </p>
+
+                    {/* CTAs Principais */}
+                    <div className="w-full max-w-md mx-auto space-y-3">
+                        <CTAButton location="hero">
+                            GARANTIR MINHA VAGA VIP
+                        </CTAButton>
+                        <WhatsAppButton location="hero" variant="dark">
+                            Falar com a equipe no WhatsApp
+                        </WhatsAppButton>
+                        <p className="text-[11px] sm:text-xs text-[#9D9287] pt-1 font-[family-name:var(--font-inter-imersao)]">
+                            2 dias VIP • R$ {INVESTIMENTO} • Barueri - SP • Material e certificado inclusos
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            {/* ========== SEÇÃO CLARA ARREDONDADA: DOR + PROVA VISUAL + GALERIA ========== */}
+            <section
+                className="relative overflow-hidden bg-[#EFE5DA] text-[#1A1410] rounded-t-[28px] sm:rounded-t-[36px] py-14 sm:py-16 px-5"
+                style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 1800px' }}
+            >
+                {/* Marca d'água sutil em curvas */}
+                <svg
+                    aria-hidden="true"
+                    viewBox="0 0 600 600"
+                    className="pointer-events-none absolute -left-24 top-10 w-[420px] h-auto text-[#E2D4C5]"
+                    fill="none"
+                >
+                    <path d="M40 480C120 220 340 80 560 120" stroke="currentColor" strokeWidth="2" />
+                    <path d="M90 540C200 280 410 180 590 250" stroke="currentColor" strokeWidth="1.5" />
+                </svg>
+
+                <div className="relative z-10 max-w-4xl mx-auto">
+                    {/* Dor / Problema + Prova Visual */}
+                    <div className="max-w-xl mx-auto text-center">
+                        <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#7B6554] font-[family-name:var(--font-inter-imersao)]">
+                            — EXPERIÊNCIA VIP PRESENCIAL
+                        </p>
+
+                        <h2 className="font-[family-name:var(--font-playfair-imersao)] text-3xl sm:text-4xl font-semibold leading-[1.14] text-[#1A1410] mt-3 mb-4">
+                            Cansada de trabalhar sem ter{" "}
+                            <span className="italic font-medium text-[#9E7B5F]">
+                                resultados de alto padrão?
+                            </span>
+                        </h2>
+
+                        <p className="text-[#4E4239] text-sm sm:text-base leading-relaxed font-[family-name:var(--font-inter-imersao)]">
+                            Se você quer sair do básico e se tornar uma Nail Designer completa — capaz de entregar estrutura
+                            impecável, cobrar mais caro pelo seu atendimento e lotar a agenda — essa imersão presencial VIP de
+                            2 dias foi feita para acelerar sua virada de chave na mesa.
+                        </p>
+
+                        {/* Card com Foto de Resultado + Overlay Editorial */}
+                        <div className="relative max-w-sm mx-auto mt-7 rounded-2xl overflow-hidden border border-[#D8C8B8] shadow-xl">
+                            <Image
+                                src="/images/curso_unhas_nail_design_barueri_alphaville_nail_art_designer (1).webp"
+                                alt="Resultado da Imersão VIP Nail Designer em Barueri"
+                                width={600}
+                                height={750}
+                                className="w-full aspect-[4/5] object-cover"
+                                loading="lazy"
+                                sizes="(max-width: 768px) 340px, 384px"
+                            />
+                            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#140F0B]/95 via-[#140F0B]/60 to-transparent p-5 text-left">
+                                <p className="font-[family-name:var(--font-playfair-imersao)] italic text-3xl sm:text-4xl font-medium text-[#FAF6F0] leading-none mb-1.5">
+                                    2 Dias VIP
                                 </p>
-                                <p className="text-lg text-gray-300 mb-8">
-                                    Aprenda técnicas exclusivas de alongamento, esmaltação e nail art com quem realmente entende do assunto.
+                                <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#D8BFA8] font-[family-name:var(--font-inter-imersao)]">
+                                    DOMINGO &amp; SEGUNDA • PRÁTICA REAL EM BARUERI - SP
                                 </p>
-
-                                {/* Info do Curso */}
-                                <div className="bg-gradient-to-b from-[#1a1a1a] to-[#0f0f0f] border-2 border-[#D4AF37]/50 rounded-2xl p-6 mb-6 shadow-lg shadow-[#D4AF37]/10">
-                                    <div className="flex items-center gap-3 mb-4">
-                                        <i className="fa-solid fa-calendar-days text-2xl text-[#D4AF37]"></i>
-                                        <div>
-                                            <p className="text-white font-bold text-lg">Domingo e Segunda</p>
-                                            <p className="text-gray-400 text-sm">2 dias de imersão presencial</p>
-                                        </div>
-                                    </div>
-                                    <div className="flex items-center gap-3 mb-4">
-                                        <i className="fa-solid fa-location-dot text-2xl text-[#D4AF37]"></i>
-                                        <div>
-                                            <p className="text-white font-bold text-lg">Barueri - SP</p>
-                                            <p className="text-gray-400 text-sm">Endereço enviado após confirmação</p>
-                                        </div>
-                                    </div>
-                                    <div className="flex items-center gap-3 mb-4">
-                                        <i className="fa-solid fa-certificate text-2xl text-[#D4AF37]"></i>
-                                        <div>
-                                            <p className="text-white font-bold text-lg">Certificado Incluso</p>
-                                            <p className="text-gray-400 text-sm">Reconhecido no mercado</p>
-                                        </div>
-                                    </div>
-
-                                    {/* Preço do Curso */}
-                                    <div className="border-t border-[#D4AF37]/30 pt-4 mt-2">
-                                        <div className="flex items-center gap-3">
-                                            <i className="fa-solid fa-tag text-2xl text-[#22C55E]"></i>
-                                            <div>
-                                                <p className="text-white font-bold text-lg">Investimento: <span className="text-[#22C55E] text-2xl">R$ 900,00</span></p>
-                                                <p className="text-gray-400 text-sm">Taxa de inscrição: <span className="text-white font-semibold">R$ 100,00</span></p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className="space-y-4">
-                                    <CTAButton>
-                                        Garanta sua Vaga Agora
-                                    </CTAButton>
-                                    <WhatsAppButton>
-                                        Conversar via Whatsapp
-                                    </WhatsAppButton>
-                                </div>
-                                <p className="text-xs text-gray-500 mt-3 text-center">Vagas limitadas • Material incluso</p>
                             </div>
                         </div>
                     </div>
-                </section>
 
-                {/* ========== PRÓXIMAS TURMAS - DOMINGOS DE MARÇO ========== */}
-                <section className="py-12 px-4 bg-gradient-to-b from-[#0a0a0a] to-[#111]">
-                    <div className="max-w-4xl mx-auto">
-                        <h2 className="text-2xl md:text-3xl font-bold text-center mb-3 text-white font-[family-name:var(--font-montserrat)]">
-                            Próximas <span className="bg-gradient-to-r from-[#D4AF37] via-[#F4E4BC] to-[#D4AF37] bg-clip-text text-transparent">Turmas</span>
-                        </h2>
-                        <p className="text-gray-400 text-center mb-8 text-sm md:text-base">
-                            Domingos de Março de 2026 — Escolha a melhor data para você!
+                    {/* Galeria de Resultados */}
+                    <div className="mt-16 pt-12 border-t border-[#DFD1C2] text-center">
+                        <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#7B6554] font-[family-name:var(--font-inter-imersao)]">
+                            — RESULTADOS REAIS
                         </p>
 
-                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-                            {PROXIMAS_TURMAS.map((turma, index) => (
-                                <a
-                                    key={index}
-                                    href={CHECKOUT_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="group relative block"
+                        <h2 className="font-[family-name:var(--font-playfair-imersao)] text-3xl sm:text-4xl font-semibold leading-[1.14] text-[#1A1410] mt-3 mb-3">
+                            O nível de{" "}
+                            <span className="italic font-medium text-[#9E7B5F]">
+                                acabamento
+                            </span>{" "}
+                            que você vai dominar
+                        </h2>
+
+                        <p className="text-[#4E4239] text-sm sm:text-base max-w-md mx-auto mb-8 font-[family-name:var(--font-inter-imersao)]">
+                            Veja os trabalhos produzidos e o padrão estético que nossas alunas levam para a própria mesa após a imersão:
+                        </p>
+
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5 max-w-3xl mx-auto">
+                            {[2, 3, 4, 5, 6, 7].map((num) => (
+                                <div
+                                    key={num}
+                                    className="rounded-2xl overflow-hidden border border-[#D8C8B8] shadow-md bg-[#F8F3ED]"
                                 >
-                                    <div className="
-                                        relative overflow-hidden
-                                        bg-gradient-to-b from-[#1a1a1a] to-[#0f0f0f]
-                                        border-2 border-[#D4AF37]/40 hover:border-[#D4AF37]
-                                        rounded-2xl p-5 text-center
-                                        transition-all duration-400
-                                        hover:shadow-xl hover:shadow-[#D4AF37]/20
-                                        hover:-translate-y-1 hover:scale-105
-                                        cursor-pointer
-                                    ">
-                                        {/* Glow effect on hover */}
-                                        <div className="absolute inset-0 bg-gradient-to-b from-[#D4AF37]/0 to-[#D4AF37]/0 group-hover:from-[#D4AF37]/10 group-hover:to-[#D4AF37]/5 transition-all duration-400 rounded-2xl"></div>
-
-                                        {/* Badge Domingo */}
-                                        <div className="relative z-10">
-                                            <span className="text-[10px] font-bold uppercase tracking-widest text-[#D4AF37] bg-[#D4AF37]/10 px-3 py-1 rounded-full">
-                                                {turma.diaSemana}
-                                            </span>
-                                            <div className="mt-3">
-                                                <span className="text-4xl md:text-5xl font-black text-white font-[family-name:var(--font-montserrat)] block leading-none">{turma.dia}</span>
-                                                <span className="text-lg font-bold text-[#D4AF37] font-[family-name:var(--font-montserrat)] block mt-1">{turma.mes}</span>
-                                            </div>
-                                            <div className="mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                                <span className="text-[10px] font-bold uppercase tracking-wider text-[#22C55E]">
-                                                    Inscreva-se →
-                                                </span>
-                                            </div>
-                                        </div>
-
-                                        {/* Pulsating indicator */}
-                                        <div className="absolute top-3 right-3 w-2.5 h-2.5">
-                                            <span className="absolute inline-flex h-full w-full rounded-full bg-[#22C55E] opacity-75 animate-ping"></span>
-                                            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#22C55E]"></span>
-                                        </div>
-                                    </div>
-                                </a>
-                            ))}
-                        </div>
-
-                        <p className="text-center mt-6 text-gray-500 text-sm">
-                            <i className="fa-solid fa-circle-info mr-1"></i>
-                            Clique na data desejada para garantir sua vaga. As turmas possuem vagas limitadas!
-                        </p>
-                    </div>
-                </section>
-
-                {/* ========== GALERIA ========== */}
-                <section className="py-12 px-4 bg-[#111]">
-                    <div className="max-w-5xl mx-auto">
-                        <h2 className="text-2xl md:text-3xl font-bold text-center mb-8 text-white font-[family-name:var(--font-montserrat)]">
-                            Veja o que você vai <span className="text-[#D4AF37]">aprender</span>
-                        </h2>
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                            {[1, 2, 3, 4, 5, 6, 7, 8].map((num) => (
-                                <div key={num} className="group relative rounded-xl overflow-hidden transform hover:scale-105 transition-all duration-300 shadow-lg">
                                     <Image
                                         src={`/images/curso_unhas_nail_design_barueri_alphaville_nail_art_designer (${num}).webp`}
-                                        alt={`Resultado do curso de Nail Design ${num}`}
-                                        width={300}
-                                        height={300}
-                                        className="w-full h-auto rounded-xl object-cover aspect-square"
+                                        alt={`Resultado da Imersão VIP Nail Designer ${num}`}
+                                        width={400}
+                                        height={400}
+                                        className="w-full aspect-square object-cover"
+                                        loading="lazy"
+                                        sizes="(max-width: 768px) 170px, 240px"
                                     />
                                 </div>
                             ))}
                         </div>
                     </div>
-                </section>
+                </div>
+            </section>
 
-                {/* ========== DOR / PROBLEMA ==========  */}
-                <section className="py-12 px-4 bg-gradient-to-b from-[#111] to-[#0a0a0a]">
-                    <div className="max-w-3xl mx-auto text-center">
-                        <h2 className="text-2xl md:text-4xl font-black mb-6 leading-tight text-white font-[family-name:var(--font-montserrat)]">
-                            Cansada de trabalhar SEM ter<br />
-                            <span className="text-[#C41E3A]">RESULTADOS PROFISSIONAIS?</span>
-                        </h2>
-                        <p className="text-white text-lg leading-relaxed mb-8">
-                            Se você quer sair do básico e se tornar uma <strong className="text-[#D4AF37]">Nail Designer completa</strong>,
-                            capaz de cobrar mais e atrair mais clientes, essa imersão é para você.
+            {/* ========== SEÇÃO ESCURA: PARA QUEM É + CRONOGRAMA + PREÇO VIP + INSTRUTORAS ========== */}
+            <section
+                className="bg-[#140F0B] text-[#FAF6F0] py-14 sm:py-16 px-5"
+                style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 2200px' }}
+            >
+                <div className="max-w-3xl mx-auto">
+
+                    {/* Para Quem É */}
+                    <div className="text-center mb-16">
+                        <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9AA8E] font-[family-name:var(--font-inter-imersao)]">
+                            — PARA QUEM É
                         </p>
-                    </div>
-                </section>
-
-                {/* ========== PARA QUEM É ========== */}
-                <section className="py-12 px-4 bg-[#0a0a0a]">
-                    <div className="max-w-3xl mx-auto">
-                        <h2 className="text-2xl md:text-3xl font-bold text-center mb-8 text-white font-[family-name:var(--font-montserrat)]">
-                            Essa <span className="bg-gradient-to-r from-[#D4AF37] via-[#F4E4BC] to-[#D4AF37] bg-clip-text text-transparent">Imersão</span> é para você que quer:
+                        <h2 className="font-[family-name:var(--font-playfair-imersao)] text-3xl sm:text-4xl font-semibold leading-[1.15] text-[#FAF6F0] mt-3 mb-7">
+                            A Imersão{" "}
+                            <span className="italic font-medium text-[#C9AA8E]">VIP de 2 Dias</span>{" "}
+                            é para você que quer:
                         </h2>
 
-                        <div className="bg-[#111] border border-gray-800 rounded-xl p-6 md:p-8">
+                        <div className="bg-[#1E1712] border border-[#3B2E24] rounded-2xl p-6 sm:p-8 text-left max-w-2xl mx-auto shadow-lg">
                             <ul className="space-y-4">
-                                <CheckItem>✅ Aprender técnicas profissionais de alongamento de unhas</CheckItem>
-                                <CheckItem>✅ Dominar a esmaltação perfeita sem borrar</CheckItem>
-                                <CheckItem>✅ Criar nail arts incríveis que encantam as clientes</CheckItem>
-                                <CheckItem>✅ Cobrar muito mais pelo seu trabalho</CheckItem>
-                                <CheckItem>✅ Ter um diferencial no mercado e se destacar da concorrência</CheckItem>
-                                <CheckItem>✅ Receber certificado reconhecido no mercado</CheckItem>
+                                <CheckItem>Aprender técnicas profissionais de alongamento e fibra de vidro na prática</CheckItem>
+                                <CheckItem>Dominar a esmaltação em gel perfeita sem escorrer nem borrar</CheckItem>
+                                <CheckItem>Criar nail arts atuais que encantam clientes exigentes</CheckItem>
+                                <CheckItem>Ter acompanhamento VIP de perto para corrigir cada detalhe na hora</CheckItem>
+                                <CheckItem>Cobrar muito mais pelo seu trabalho e se destacar da concorrência</CheckItem>
+                                <CheckItem>Sair com material utilizado em aula e certificado reconhecido</CheckItem>
                             </ul>
                         </div>
                     </div>
-                </section>
 
-                {/* ========== O QUE VOCÊ VAI APRENDER ========== */}
-                <section className="py-12 px-4 bg-gradient-to-b from-[#0a0a0a] to-[#111]">
-                    <div className="max-w-5xl mx-auto">
-                        <h2 className="text-2xl md:text-3xl font-bold text-center mb-10 text-white font-[family-name:var(--font-montserrat)]">
-                            O que você vai <span className="text-[#22C55E]">aprender:</span>
-                        </h2>
-
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-                            {/* Dia 1 */}
-                            <div className="bg-[#111] border border-[#D4AF37]/30 rounded-xl p-6">
-                                <div className="flex items-center gap-3 mb-4">
-                                    <div className="bg-[#D4AF37] text-black font-bold rounded-full w-10 h-10 flex items-center justify-center">1</div>
-                                    <h3 className="text-xl font-bold text-[#D4AF37]">Dia 1 - Domingo</h3>
-                                </div>
-                                <ul className="space-y-3 text-gray-300">
-                                    <li className="flex items-start gap-2">
-                                        <i className="fa-solid fa-circle text-[4px] text-[#D4AF37] mt-2"></i>
-                                        <span>Preparação e cuidados com a cutícula</span>
-                                    </li>
-                                    <li className="flex items-start gap-2">
-                                        <i className="fa-solid fa-circle text-[4px] text-[#D4AF37] mt-2"></i>
-                                        <span>Técnicas de alongamento</span>
-                                    </li>
-                                    <li className="flex items-start gap-2">
-                                        <i className="fa-solid fa-circle text-[4px] text-[#D4AF37] mt-2"></i>
-                                        <span>Aplicação de fibra de vidro</span>
-                                    </li>
-                                    <li className="flex items-start gap-2">
-                                        <i className="fa-solid fa-circle text-[4px] text-[#D4AF37] mt-2"></i>
-                                        <span>Modelagem perfeita</span>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            {/* Dia 2 */}
-                            <div className="bg-[#111] border border-[#D4AF37]/30 rounded-xl p-6">
-                                <div className="flex items-center gap-3 mb-4">
-                                    <div className="bg-[#D4AF37] text-black font-bold rounded-full w-10 h-10 flex items-center justify-center">2</div>
-                                    <h3 className="text-xl font-bold text-[#D4AF37]">Dia 2 - Segunda</h3>
-                                </div>
-                                <ul className="space-y-3 text-gray-300">
-                                    <li className="flex items-start gap-2">
-                                        <i className="fa-solid fa-circle text-[4px] text-[#D4AF37] mt-2"></i>
-                                        <span>Esmaltação em gel profissional</span>
-                                    </li>
-                                    <li className="flex items-start gap-2">
-                                        <i className="fa-solid fa-circle text-[4px] text-[#D4AF37] mt-2"></i>
-                                        <span>Nail art tendência</span>
-                                    </li>
-                                    <li className="flex items-start gap-2">
-                                        <i className="fa-solid fa-circle text-[4px] text-[#D4AF37] mt-2"></i>
-                                        <span>Técnicas de decoração</span>
-                                    </li>
-                                    <li className="flex items-start gap-2">
-                                        <i className="fa-solid fa-circle text-[4px] text-[#D4AF37] mt-2"></i>
-                                        <span>Como precificar seus serviços</span>
-                                    </li>
-                                </ul>
-                            </div>
+                    {/* Cronograma dos 2 Dias */}
+                    <div>
+                        <div className="text-center mb-8">
+                            <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9AA8E] font-[family-name:var(--font-inter-imersao)]">
+                                — CRONOGRAMA DA IMERSÃO
+                            </p>
+                            <h2 className="font-[family-name:var(--font-playfair-imersao)] text-3xl sm:text-4xl font-semibold leading-[1.15] text-[#FAF6F0] mt-3 mb-2">
+                                Tudo o que você vai{" "}
+                                <span className="italic font-medium text-[#C9AA8E]">viver nos 2 dias VIP</span>
+                            </h2>
+                            <p className="text-xs sm:text-sm text-[#BFB5AB] font-[family-name:var(--font-inter-imersao)]">
+                                Dois dias intensivos (Domingo e Segunda) em Barueri - SP com prática supervisionada.
+                            </p>
                         </div>
-                    </div>
-                </section>
 
-                {/* ========== CTA MEIO COM DATAS ========== */}
-                <section className="py-12 px-4 bg-[#111]">
-                    <div className="max-w-xl mx-auto">
-                        <div className="bg-[#0a0a0a] border-2 border-[#D4AF37]/50 rounded-2xl overflow-hidden shadow-2xl shadow-[#D4AF37]/10">
-                            {/* Header do Card */}
-                            <div className="bg-gradient-to-r from-[#8B0000] to-[#C41E3A] py-5 px-6 text-center">
-                                <h3 className="text-2xl font-black text-white mb-1 font-[family-name:var(--font-montserrat)]">
-                                    Imersão <span className="bg-gradient-to-r from-[#D4AF37] via-[#F4E4BC] to-[#D4AF37] bg-clip-text text-transparent">Nail Designer</span>
-                                </h3>
-                                <p className="text-white/90 font-medium text-sm uppercase tracking-wider">Mariana Nails & Gilmara Oliver</p>
-                            </div>
-
-                            <div className="p-6 md:p-8 text-center">
-                                {/* Próximas datas em destaque */}
-                                <div className="mb-6">
-                                    <p className="text-[#D4AF37] font-bold text-sm uppercase tracking-wider mb-3">
-                                        <i className="fa-solid fa-fire mr-1"></i> Próximas turmas — Março 2026
-                                    </p>
-                                    <div className="flex flex-wrap justify-center gap-2">
-                                        {PROXIMAS_TURMAS.map((turma, index) => (
-                                            <div key={index} className="bg-[#D4AF37]/10 border border-[#D4AF37]/30 rounded-lg px-3 py-2 text-center min-w-[60px]">
-                                                <span className="text-lg font-black text-white block leading-none">{turma.dia}</span>
-                                                <span className="text-[10px] font-bold text-[#D4AF37] uppercase">{turma.mes}</span>
-                                            </div>
+                        <div className="space-y-4 max-w-2xl mx-auto">
+                            {CRONOGRAMA_DIAS.map((dia) => (
+                                <div
+                                    key={dia.numero}
+                                    className="bg-[#1E1712] border border-[#3B2E24] rounded-2xl p-6 sm:p-7 shadow-lg"
+                                >
+                                    <div className="flex items-start justify-between gap-4 mb-4">
+                                        <div>
+                                            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C9AA8E] block mb-1">
+                                                IMERSÃO PRESENCIAL
+                                            </span>
+                                            <h3 className="font-[family-name:var(--font-playfair-imersao)] text-2xl sm:text-3xl font-semibold text-[#FAF6F0]">
+                                                {dia.titulo}
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-[#C9AA8E] italic mt-0.5 font-[family-name:var(--font-playfair-imersao)]">
+                                                {dia.subtitulo}
+                                            </p>
+                                        </div>
+                                        <span className="font-[family-name:var(--font-playfair-imersao)] italic text-3xl sm:text-4xl font-medium text-[#C9AA8E]/60 leading-none">
+                                            {dia.numero}
+                                        </span>
+                                    </div>
+                                    <ul className="space-y-2.5 pt-3 border-t border-[#3B2E24]/80">
+                                        {dia.topicos.map((topico, idx) => (
+                                            <li
+                                                key={idx}
+                                                className="flex items-start gap-2.5 text-sm text-[#CFC5BB] font-[family-name:var(--font-inter-imersao)]"
+                                            >
+                                                <span className="w-1.5 h-1.5 rounded-full bg-[#C9AA8E] mt-2 flex-shrink-0" />
+                                                <span>{topico}</span>
+                                            </li>
                                         ))}
-                                    </div>
+                                    </ul>
                                 </div>
+                            ))}
+                        </div>
 
-                                <div className="flex items-center justify-center gap-4 mb-6">
-                                    <div className="text-center">
-                                        <i className="fa-solid fa-calendar-days text-3xl text-[#D4AF37] mb-2"></i>
-                                        <p className="text-gray-400 text-sm">2 Dias</p>
-                                    </div>
-                                    <div className="w-px h-12 bg-gray-700"></div>
-                                    <div className="text-center">
-                                        <i className="fa-solid fa-location-dot text-3xl text-[#D4AF37] mb-2"></i>
-                                        <p className="text-gray-400 text-sm">Barueri - SP</p>
-                                    </div>
-                                    <div className="w-px h-12 bg-gray-700"></div>
-                                    <div className="text-center">
-                                        <i className="fa-solid fa-certificate text-3xl text-[#D4AF37] mb-2"></i>
-                                        <p className="text-gray-400 text-sm">Certificado</p>
-                                    </div>
+                        {/* Card Resumo VIP */}
+                        <div className="max-w-2xl mx-auto mt-5 bg-[#1E1712] border border-[#3B2E24] rounded-2xl p-5 shadow-lg">
+                            <div className="flex items-end justify-between gap-4">
+                                <div>
+                                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C9AA8E] mb-1 font-[family-name:var(--font-inter-imersao)]">
+                                        FORMATO EXCLUSIVO
+                                    </p>
+                                    <p className="font-[family-name:var(--font-playfair-imersao)] text-2xl sm:text-3xl font-bold text-[#FAF6F0]">
+                                        2 Dias • VIP
+                                    </p>
                                 </div>
+                                <div className="text-right">
+                                    <p className="font-[family-name:var(--font-playfair-imersao)] italic text-xl sm:text-2xl font-medium text-[#FAF6F0] leading-none">
+                                        Barueri - SP
+                                    </p>
+                                    <p className="text-[11px] sm:text-xs text-[#BFB5AB] mt-1 font-[family-name:var(--font-inter-imersao)]">
+                                        Material + Certificado inclusos
+                                    </p>
+                                </div>
+                            </div>
+                            <div className="mt-4 h-[2px] w-full bg-gradient-to-r from-[#C9AA8E]/60 via-[#E8D2BD] to-[#C9AA8E]/60 rounded-full" />
+                        </div>
 
-                                {/* Preço */}
-                                <div className="mb-6">
-                                    <div className="flex items-baseline justify-center gap-2 mb-2">
-                                        <span className="text-2xl text-[#22C55E] font-[family-name:var(--font-montserrat)]">R$</span>
-                                        <span className="text-6xl md:text-7xl font-black text-[#22C55E] font-[family-name:var(--font-montserrat)]">900</span>
-                                        <span className="text-2xl text-[#22C55E] font-[family-name:var(--font-montserrat)]">,00</span>
-                                    </div>
-                                    <p className="text-gray-400 font-[family-name:var(--font-poppins)] text-sm">Taxa de inscrição: <span className="text-white font-semibold">R$ 100,00</span></p>
-                                </div>
+                        {/* Bloco Dramático de Preço */}
+                        <div className="max-w-md mx-auto text-center mt-12">
+                            <p className="font-[family-name:var(--font-playfair-imersao)] text-xl sm:text-2xl text-[#D6CEC5] leading-snug">
+                                Experiência VIP presencial completa:
+                            </p>
+                            <p className="font-[family-name:var(--font-playfair-imersao)] italic text-xl sm:text-2xl text-[#C9AA8E] mt-2">
+                                2 dias intensivos VIP por
+                            </p>
+                            <div className="my-1 tabular-nums">
+                                <span className="font-[family-name:var(--font-playfair-imersao)] font-bold text-5xl sm:text-7xl tracking-tight bg-gradient-to-b from-[#FAF6F0] via-[#E5CEB8] to-[#B59272] bg-clip-text text-transparent">
+                                    R$ {INVESTIMENTO_INTEIRO}
+                                </span>
+                            </div>
+                            <p className="text-sm sm:text-base font-medium text-[#CFC5BB] mb-6 font-[family-name:var(--font-inter-imersao)]">
+                                Investimento total de <strong className="text-[#FAF6F0]">R$ {INVESTIMENTO}</strong> • Turma VIP reduzida
+                            </p>
 
-                                <div className="space-y-4">
-                                    <CTAButton>
-                                        Garanta sua Vaga Agora
-                                    </CTAButton>
-                                    <WhatsAppButton>
-                                        Conversar via Whatsapp
-                                    </WhatsAppButton>
-                                </div>
+                            <div className="space-y-3">
+                                <CTAButton location="pricing">
+                                    GARANTIR MINHA VAGA VIP AGORA
+                                </CTAButton>
+                                <WhatsAppButton location="pricing" variant="dark">
+                                    Tirar dúvidas e consultar datas no WhatsApp
+                                </WhatsAppButton>
+                            </div>
 
-                                {/* Garantia */}
-                                <div className="flex items-center justify-center gap-3 text-white text-sm font-[family-name:var(--font-poppins)] mt-6">
-                                    <i className="fa-solid fa-users text-xl text-[#22C55E]"></i>
-                                    <span>Turmas reduzidas para melhor aprendizado</span>
-                                </div>
+                            <div className="flex items-center justify-center gap-2 text-[#CFC5BB] text-xs mt-4 font-[family-name:var(--font-inter-imersao)]">
+                                <ShieldIcon />
+                                <span>Material incluso • Certificado reconhecido • Vagas limitadas</span>
                             </div>
                         </div>
                     </div>
-                </section>
 
-                {/* ========== SOBRE AS EXPERTS ========== */}
-                <section className="py-12 px-4 bg-[#0a0a0a]">
-                    <div className="max-w-4xl mx-auto">
-                        <h2 className="text-2xl md:text-3xl font-bold text-center mb-10 text-white font-[family-name:var(--font-montserrat)]">
-                            Suas <span className="text-[#D4AF37]">Instrutoras</span>
-                        </h2>
-
-                        <div className="flex flex-col md:flex-row items-center gap-8 bg-gradient-to-br from-[#111] to-[#0a0a0a] border border-gray-800 rounded-2xl p-6 md:p-10">
-                            <div className="w-48 md:w-56 flex-shrink-0 relative">
-                                {/* Efeito de brilho */}
-                                <div className="absolute inset-0 bg-gradient-to-r from-[#C41E3A]/20 to-[#D4AF37]/20 blur-2xl rounded-full"></div>
+                    {/* Sobre as Instrutoras */}
+                    <div className="mt-16 max-w-2xl mx-auto">
+                        <div className="bg-[#1E1712] border border-[#3B2E24] rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 shadow-lg">
+                            <div className="relative w-40 sm:w-44 aspect-square flex-shrink-0 rounded-2xl overflow-hidden border border-[#564436] bg-[radial-gradient(circle_at_center,rgba(196,154,116,0.22)_0%,#140F0B_75%)]">
                                 <Image
                                     src="/images/mariana_site.png"
-                                    alt="Mariana Nails"
-                                    width={224}
-                                    height={224}
-                                    className="relative z-10 w-full h-auto rounded-2xl border-4 border-[#D4AF37]/50 shadow-xl"
+                                    alt="Mariana Nails e Gilmara Oliver"
+                                    width={320}
+                                    height={320}
+                                    className="w-full h-full object-cover"
+                                    loading="lazy"
+                                    sizes="(max-width: 640px) 160px, 176px"
                                 />
                             </div>
-                            <div className="text-center md:text-left">
-                                <h3 className="text-2xl font-bold text-[#D4AF37] mb-3 font-[family-name:var(--font-montserrat)]">Mariana Nails & Gilmara Oliver</h3>
-                                <p className="text-gray-300 leading-relaxed text-lg font-[family-name:var(--font-lora)] mb-4">
-                                    Especialistas em Nail Design com mais de <strong className="text-white">8 anos de experiência</strong>. Juntas, já formaram mais de 500 alunas
-                                    que hoje faturam de R$ 3.000 a R$ 10.000 por mês trabalhando com unhas.
+                            <div className="text-center sm:text-left">
+                                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C9AA8E] mb-1.5 font-[family-name:var(--font-inter-imersao)]">
+                                    — SUAS INSTRUTORAS
                                 </p>
-                                <p className="text-gray-400 leading-relaxed font-[family-name:var(--font-poppins)]">
-                                    Conhecidas por suas técnicas práticas e resultados rápidos, Mariana e Gilmara criaram essa imersão para transformar iniciantes em profissionais completas em apenas 2 dias.
+                                <h3 className="font-[family-name:var(--font-playfair-imersao)] text-2xl sm:text-3xl font-semibold text-[#FAF6F0] mb-3">
+                                    Mariana Nails &amp;{" "}
+                                    <span className="italic font-medium text-[#C9AA8E]">Gilmara Oliver</span>
+                                </h3>
+                                <p className="text-[#CFC5BB] leading-relaxed text-sm mb-3 font-[family-name:var(--font-inter-imersao)]">
+                                    Especialistas em Nail Design com mais de{" "}
+                                    <strong className="text-[#FAF6F0] font-semibold">8 anos de experiência</strong>. Juntas, já
+                                    formaram mais de 500 alunas que hoje faturam de R$ 3.000 a R$ 10.000 por mês trabalhando com unhas.
+                                </p>
+                                <p className="text-[#BFB5AB] leading-relaxed text-xs sm:text-sm font-[family-name:var(--font-inter-imersao)]">
+                                    Conhecidas pelas técnicas práticas e resultados rápidos, Mariana e Gilmara desenharam essa imersão
+                                    VIP de 2 dias para elevar seu padrão técnico e posicionamento no mercado.
                                 </p>
                             </div>
                         </div>
                     </div>
-                </section>
+                </div>
+            </section>
 
-                {/* ========== MAIS RESULTADOS ========== */}
-                <section className="py-12 px-4 bg-[#111]">
-                    <div className="max-w-5xl mx-auto">
-                        <h2 className="text-2xl md:text-3xl font-bold text-center mb-8 text-white font-[family-name:var(--font-montserrat)]">
-                            Resultados das nossas <span className="text-[#D4AF37]">alunas</span>
+            {/* ========== SEÇÃO FINAL CLARA COM CARD ELEVADO E FOOTER ========== */}
+            <section
+                className="bg-[#EFE5DA] text-[#1A1410] rounded-t-[28px] sm:rounded-t-[36px] pt-12 pb-10 px-5"
+                style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 700px' }}
+            >
+                <div className="relative overflow-hidden max-w-md mx-auto bg-[#F8F3ED] border border-[#E2D5C8] rounded-3xl p-7 sm:p-9 text-center shadow-sm">
+                    <svg
+                        aria-hidden="true"
+                        viewBox="0 0 400 320"
+                        className="pointer-events-none absolute -top-6 -left-10 w-[340px] h-auto text-[#EAE0D5]"
+                        fill="none"
+                    >
+                        <path d="M20 260C80 120 230 30 380 70" stroke="currentColor" strokeWidth="2" />
+                    </svg>
+
+                    <div className="relative z-10">
+                        <h2 className="font-[family-name:var(--font-playfair-imersao)] text-3xl sm:text-4xl font-semibold leading-[1.15] text-[#1A1410] mb-3">
+                            Chegou a hora de elevar o seu{" "}
+                            <span className="italic font-medium text-[#9E7B5F]">
+                                nível na mesa.
+                            </span>
                         </h2>
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                            {[9, 10, 11, 12, 13, 14, 15, 16].map((num) => (
-                                <div key={num} className="group relative rounded-xl overflow-hidden transform hover:scale-105 transition-all duration-300 shadow-lg">
-                                    <Image
-                                        src={`/images/curso_unhas_nail_design_barueri_alphaville_nail_art_designer (${num}).webp`}
-                                        alt={`Resultado do curso de Nail Design ${num}`}
-                                        width={300}
-                                        height={300}
-                                        className="w-full h-auto rounded-xl object-cover aspect-square"
-                                    />
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
 
-                {/* ========== CTA FINAL COM DATAS ========== */}
-                <section className="py-16 px-4 bg-gradient-to-b from-[#111] to-[#0a0a0a]">
-                    <div className="max-w-xl mx-auto text-center">
-                        <h3 className="text-2xl md:text-3xl font-black text-white mb-2 font-[family-name:var(--font-montserrat)]">
-                            Imersão <span className="bg-gradient-to-r from-[#D4AF37] via-[#F4E4BC] to-[#D4AF37] bg-clip-text text-transparent">Nail Designer</span>
-                        </h3>
-                        <p className="text-gray-400 mb-2 text-lg">Mariana Nails & Gilmara Oliver</p>
+                        <p className="text-sm text-[#5C4E44] leading-relaxed mb-6 font-[family-name:var(--font-inter-imersao)]">
+                            Garanta sua vaga na <strong className="text-[#1A1410]">Imersão Presencial VIP de 2 dias</strong> em Barueri - SP
+                            por <strong className="text-[#1A1410]">R$ {INVESTIMENTO}</strong>. Vagas reduzidas para atendimento exclusivo.
+                        </p>
 
-                        {/* Datas em destaque no CTA final */}
-                        <div className="flex flex-wrap justify-center gap-2 mb-4">
-                            {PROXIMAS_TURMAS.map((turma, index) => (
-                                <span key={index} className="bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-white text-sm font-bold px-3 py-1 rounded-full">
-                                    {turma.completo}
-                                </span>
-                            ))}
-                        </div>
-
-                        <p className="text-white mb-6 text-lg font-bold">As vagas são limitadas e podem acabar a qualquer momento!</p>
-                        <div className="space-y-4">
-                            <CTAButton>
-                                Garanta sua Vaga Agora
+                        <div className="space-y-3">
+                            <CTAButton location="footer">
+                                GARANTIR MINHA VAGA VIP
                             </CTAButton>
-                            <WhatsAppButton>
-                                Conversar via Whatsapp
+                            <WhatsAppButton location="footer" variant="light">
+                                Conversar via WhatsApp
                             </WhatsAppButton>
                         </div>
-                        <p className="text-xs text-gray-400 mt-4">Pagamento seguro • Certificado incluso • Material incluso</p>
-                    </div>
-                </section>
 
-                {/* ========== FOOTER ========== */}
-                <footer className="py-8 px-4 bg-black text-center border-t border-gray-900">
-                    <p className="text-gray-600 text-sm mb-2">
+                        <p className="text-[11px] text-[#6E5F53] mt-3 font-[family-name:var(--font-inter-imersao)]">
+                            Pagamento seguro • Material incluso • Certificado reconhecido
+                        </p>
+                    </div>
+                </div>
+
+                {/* Footer Editorial Minimalista */}
+                <footer className="max-w-md mx-auto mt-10 text-center">
+                    <p className="font-[family-name:var(--font-playfair-imersao)] text-2xl font-semibold text-[#1A1410] leading-tight">
+                        <span className="text-xs uppercase tracking-[0.2em] block font-[family-name:var(--font-inter-imersao)] font-medium text-[#6E5F53] mb-0.5">
+                            Imersão Presencial
+                        </span>
+                        <span className="italic">Nail Designer VIP</span>
+                    </p>
+
+                    <p className="text-[#6E5F53] text-xs mt-4 mb-3 font-[family-name:var(--font-inter-imersao)]">
                         © {new Date().getFullYear()} Mariana Nails. Todos os direitos reservados.
                     </p>
-                    <div className="flex flex-wrap justify-center gap-4 text-xs text-gray-700">
-                        <a href="#" className="hover:text-gray-400">Termos de Uso</a>
-                        <span>•</span>
-                        <a href="#" className="hover:text-gray-400">Política de Privacidade</a>
-                        <span>•</span>
-                        <a id="btn-whatsapp-footer-imersao" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gray-400">Suporte via WhatsApp</a>
+
+                    <div className="flex flex-wrap justify-center items-center gap-2 text-xs text-[#6E5F53] font-[family-name:var(--font-inter-imersao)]">
+                        <a href="#" className="py-1.5 px-2 text-[#6E5F53] hover:text-[#1A1410]">Termos de Uso</a>
+                        <span aria-hidden="true">•</span>
+                        <a href="#" className="py-1.5 px-2 text-[#6E5F53] hover:text-[#1A1410]">Política de Privacidade</a>
+                        <span aria-hidden="true">•</span>
+                        <a
+                            id="btn-whatsapp-footer-imersao"
+                            href={WHATSAPP_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="py-1.5 px-2 text-[#6E5F53] hover:text-[#1A1410]"
+                        >
+                            Suporte via WhatsApp
+                        </a>
                     </div>
                 </footer>
-            </div>
-        </>
+            </section>
+        </div>
     );
 }
