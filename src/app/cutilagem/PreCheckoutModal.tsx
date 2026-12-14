@@ -8,7 +8,7 @@ const CHECKOUT_URL = "https://pay.hub.la/xUBjz5PzeO78yLsUHa3y";
 const PRODUCT_VALUE = 97.90;
 const PRODUCT_CURRENCY = "BRL";
 const LEAD_STORAGE_KEY = "mn_lead_data";
-const REDIRECT_DELAY_MS = 150;
+const REDIRECT_DELAY_MS = 500;
 
 const URL_PASSTHROUGH_PARAMS = [
     'utm_source',
@@ -259,7 +259,7 @@ export function CheckoutModalProvider({ children }: { children: React.ReactNode 
         if (fbc) finalUrl.searchParams.set('fbc', fbc);
         if (fbp) finalUrl.searchParams.set('fbp', fbp);
 
-        // 5. Redirecionar após micro-delay de 150ms
+        // 5. Redirecionar após delay de 500ms para concluir o envio GTM/GA4 Server-Side
         redirectTimerRef.current = setTimeout(() => {
             window.location.href = finalUrl.toString();
         }, REDIRECT_DELAY_MS);
