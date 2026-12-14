@@ -1,16 +1,12 @@
 "use client";
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { getOrStartCheckoutEventId } from '@/lib/meta/metaIds';
+import { useCheckoutModal } from './PreCheckoutModal';
 
 // ============================================
 // CONFIGURAÇÕES
 // ============================================
 const CHECKOUT_URL = "https://pay.hub.la/xUBjz5PzeO78yLsUHa3y";
-const PRODUCT_NAME = "Manual de Cutilagem Avançada";
-const PRODUCT_ID = "manual-cutilagem-avancada";
-const PRODUCT_VALUE = 97.90;
-const PRODUCT_CURRENCY = "BRL";
 const TRACKED_PARAMS = [
     'fbclid',
     'gclid',
@@ -23,16 +19,6 @@ const TRACKED_PARAMS = [
     'src',
     'sck',
 ];
-
-function getCookie(name: string): string | null {
-    if (typeof document === 'undefined') return null;
-    const value = `; ${document.cookie}`;
-    const parts = value.split(`; ${name}=`);
-    if (parts.length === 2) {
-        return parts.pop()?.split(';').shift() || null;
-    }
-    return null;
-}
 
 // Header de Urgência fixo no topo no estilo editorial da referência
 export function UrgencyHeader() {
@@ -107,6 +93,7 @@ export function CTAButtonWithParams({
     location?: string;
 }) {
     const [checkoutUrl, setCheckoutUrl] = useState(CHECKOUT_URL);
+    const { openCheckoutModal } = useCheckoutModal();
 
     useEffect(() => {
         const searchParams = new URLSearchParams(window.location.search);
@@ -124,43 +111,14 @@ export function CTAButtonWithParams({
     }, []);
 
     const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-        if (typeof window === 'undefined') return;
-
-        const eventId = getOrStartCheckoutEventId();
-        const fbp = getCookie('_fbp');
-        const fbc = getCookie('_fbc');
-
-        const url = new URL(checkoutUrl);
-        url.searchParams.set('event_id', eventId);
-        e.currentTarget.href = url.toString();
-
-        const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
-        w.dataLayer = w.dataLayer || [];
-
-        const payload: Record<string, unknown> = {
-            event: 'initiate_checkout',
-            event_id: eventId,
-            product: PRODUCT_NAME,
-            content_name: PRODUCT_NAME,
-            content_ids: [PRODUCT_ID],
-            content_type: 'product',
-            value: PRODUCT_VALUE,
-            currency: PRODUCT_CURRENCY,
-            button_location: location,
-        };
-
-        if (fbp) payload.fbp = fbp;
-        if (fbc) payload.fbc = fbc;
-
-        w.dataLayer.push(payload);
+        e.preventDefault();
+        openCheckoutModal(location);
     };
 
     return (
         <a
             id={`btn-checkout-mca-${location}`}
             href={checkoutUrl}
-            target="_blank"
-            rel="noopener noreferrer"
             onClick={handleClick}
             className={`
                 group relative flex items-center justify-between gap-3 w-full min-h-[56px]

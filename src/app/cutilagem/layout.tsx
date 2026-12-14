@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Playfair_Display, Inter } from 'next/font/google';
+import { CheckoutModalProvider } from './PreCheckoutModal';
 
 const playfairDisplay = Playfair_Display({
     subsets: ['latin'],
@@ -41,7 +42,9 @@ export default function CutilagemLayout({
 }) {
     return (
         <div className={`${playfairDisplay.variable} ${interCutilagem.variable}`}>
-            {children}
+            <CheckoutModalProvider>
+                {children}
+            </CheckoutModalProvider>
         </div>
     );
 }
