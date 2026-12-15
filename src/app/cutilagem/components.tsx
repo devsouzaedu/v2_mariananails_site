@@ -50,7 +50,7 @@ export function UrgencyHeader() {
         <header className="sticky top-0 z-40 bg-gradient-to-b from-[#B30A0F] to-[#8F060A] text-white py-2 px-3 border-b border-white/15 shadow-lg">
             <div className="max-w-3xl mx-auto flex flex-col items-center justify-center text-center">
                 <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-white/95 leading-tight mb-1 font-[family-name:var(--font-inter-cutilagem)]">
-                    OFERTA DE LANÇAMENTO HOJE:
+                    CONDIÇÃO ESPECIAL DA TURMA ATUAL • ENCERRA EM:
                 </p>
                 <div
                     className="flex items-baseline justify-center tabular-nums"
@@ -154,66 +154,70 @@ export function CTAButtonWithParams({
 const MODULES_DATA = [
     {
         id: 1,
-        number: "01",
+        number: "PILAR 01",
         src: "/images/mca/modulo-alicate.webp",
-        alt: "Cutilagem com Alicate",
-        title: "Cutilagem com Alicate",
-        badge: null,
-        shortDescription: "Domine a técnica do corte contínuo com precisão para um acabamento limpo, fundinho e sem bife.",
-        description: "Aprenda a fazer a cutilagem com alicate, dominando a técnica do corte contínuo com precisão. Apenas remoção sem polimento das peles — o método clássico que toda nail designer precisa dominar para entregar um acabamento limpo e profissional.",
+        alt: "Pilar 01 - Cutilagem Clássica com Alicate e Corte Contínuo",
+        title: "Cutilagem Clássica & Corte Contínuo",
+        badge: "BASE TÉCNICA",
+        individualValue: "R$ 127,00",
+        shortDescription: "Domine ângulo, apoio e corte contínuo com alicate para entregar contorno fundo, simétrico e sem bife.",
+        description: "O alicerce de toda nail designer de alto padrão. Você aprende a anatomia da lâmina e da prega ungueal, o posicionamento exato da mão e a execução do corte contínuo sem picotar a pele e sem risco de sangramento.",
         highlights: [
-            "Técnica do corte contínuo",
-            "Posicionamento correto do alicate",
-            "Como evitar \"bife\" e machucados",
-            "Acabamento limpo e profissional",
+            "Anatomia segura da cutícula (onde cortar e onde parar)",
+            "Execução do corte contínuo sem degraus ou picotes",
+            "Ângulo e pressão exatos do alicate para zero bifes",
+            "Controle de velocidade sem perder a simetria",
         ],
     },
     {
         id: 2,
-        number: "02",
+        number: "PILAR 02",
         src: "/images/mca/modulo-combinada.webp",
-        alt: "Cutilagem Combinada",
-        title: "Cutilagem Combinada",
-        badge: null,
-        shortDescription: "Combine brocas e alicate para polimento das peles, mais velocidade na mesa e resultado refinado.",
-        description: "Combine Brocas e Alicate para um resultado superior. Aprenda a fazer o polimento de todas as peles com a técnica combinada, garantindo uma cutilagem mais rápida e um acabamento visivelmente mais refinado.",
+        alt: "Pilar 02 - Cutilagem Combinada com Brocas e Alicate",
+        title: "Cutilagem Combinada (Brocas + Alicate)",
+        badge: "ALTA PRODUTIVIDADE",
+        individualValue: "R$ 147,00",
+        shortDescription: "Una precisão de brocas e alicate para polir a pele, ganhar agilidade e reduzir seu tempo de mesa.",
+        description: "A técnica que separa atendimentos comuns de serviços que permitem cobrar mais caro. Aprenda a sequência exata de brocas diamantadas para levantamento e polimento, reduzindo drasticamente o tempo com o alicate.",
         highlights: [
-            "Uso correto da broca na cutícula",
-            "Combinação broca + alicate",
-            "Polimento completo das peles",
-            "Acabamento refinado e mais rápido",
+            "Seleção e rotação correta de cada broca diamantada",
+            "Levantamento limpo da prega sem agredir a matriz",
+            "Polimento uniforme para zero pele levantada após 7 dias",
+            "Fluxo otimizado para economizar até 30 min por cliente",
         ],
     },
     {
         id: 3,
-        number: "03",
+        number: "PILAR 03",
         src: "/images/mca/modulo-cera.webp",
-        alt: "Cutilagem com Cera",
-        title: "Cutilagem com Cera",
-        badge: null,
-        shortDescription: "A técnica moderna com cera e broca para polidez perfeita e acabamento diferenciado.",
-        description: "Técnica recém-chegada ao Brasil! Com Cera e Broca, você garante uma polidez perfeita e um acabamento muito superior. A técnica mais moderna do mercado que vai diferenciar o seu trabalho.",
+        alt: "Pilar 03 - Cutilagem Avançada com Cera",
+        title: "Cutilagem Avançada com Cera",
+        badge: "ACABAMENTO PREMIUM",
+        individualValue: "R$ 117,00",
+        shortDescription: "O protocolo moderno com cera e broca para polidez espelhada e finalização de alto valor percebido.",
+        description: "Um diferencial imediato no seu portfólio e na experiência da cliente. Com a combinação de cera hidratante e broca de polimento, você sela a região periungueal e entrega um contorno acetinado digno de foto macro.",
         highlights: [
-            "Técnica exclusiva com cera",
-            "Polidez perfeita da cutícula",
-            "Acabamento muito superior",
-            "Diferencial no mercado",
+            "Protocolo completo de cutilagem com cera e broca",
+            "Polidez acetinada sem ressecamento ou aspereza",
+            "Acabamento limpo que valoriza qualquer esmaltação",
+            "Diferencial competitivo para elevar seu ticket em mesa",
         ],
     },
     {
         id: 4,
-        number: "04",
+        number: "PILAR 04",
         src: "/images/mca/modulo-apostila.webp",
-        alt: "Apostila - BÔNUS",
-        title: "Apostila Completa",
-        badge: "BÔNUS",
-        shortDescription: "Material de apoio em PDF com passo a passo ilustrado e resumo de todas as técnicas.",
-        description: "Material de apoio completo em PDF para você consultar sempre que precisar. Contém o resumo de todas as técnicas, passo a passo ilustrado e dicas extras para fixar o conteúdo dos módulos.",
+        alt: "Apostila Técnica Ilustrada - Material de Apoio",
+        title: "Apostila Técnica Ilustrada (PDF)",
+        badge: "INCLUSO",
+        individualValue: "R$ 56,00",
+        shortDescription: "Guia visual de consulta rápida para revisar ângulos, brocas e protocolos antes de cada atendimento.",
+        description: "Material de apoio estruturado em PDF para você consultar direto do celular ou imprimir para a sua bancada. Traz o resumo ilustrado de cada técnica, sequência de ferramentas e pontos de atenção.",
         highlights: [
-            "Resumo de todas as técnicas",
-            "Passo a passo ilustrado",
-            "Material para consulta rápida",
-            "Dicas extras exclusivas",
+            "Mapas visuais de ângulo de alicate e broca",
+            "Resumo passo a passo dos 3 protocolos de cutilagem",
+            "Guia rápido de consulta para levar à bancada",
+            "Acesso vitalício para baixar e consultar quando quiser",
         ],
     },
 ];
@@ -268,15 +272,20 @@ export function ModuleGallery() {
                         </div>
 
                         <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-2 mb-1">
-                                <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#C9AA8E] font-[family-name:var(--font-inter-cutilagem)]">
-                                    {mod.number}
-                                </span>
-                                {mod.badge && (
-                                    <span className="bg-[#00B85C]/20 border border-[#00B85C]/40 text-[#4ADE80] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
-                                        {mod.badge}
+                            <div className="flex items-center justify-between gap-2 mb-1">
+                                <div className="flex items-center gap-2 min-w-0">
+                                    <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#C9AA8E] font-[family-name:var(--font-inter-cutilagem)]">
+                                        {mod.number}
                                     </span>
-                                )}
+                                    {mod.badge && (
+                                        <span className="bg-[#00B85C]/20 border border-[#00B85C]/40 text-[#4ADE80] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
+                                            {mod.badge}
+                                        </span>
+                                    )}
+                                </div>
+                                <span className="text-[11px] text-[#9D9287] line-through tabular-nums flex-shrink-0 font-[family-name:var(--font-inter-cutilagem)]">
+                                    {mod.individualValue}
+                                </span>
                             </div>
 
                             <h3 className="font-[family-name:var(--font-playfair-cutilagem)] text-lg sm:text-xl font-bold text-[#FAF6F0] group-hover:text-[#D8BFA8] transition-colors leading-snug mb-1.5">
