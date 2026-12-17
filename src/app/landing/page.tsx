@@ -154,29 +154,6 @@ export default function Landingpage() {
             </div>
           </a>
 
-          {/* Card 3 */}
-          <a 
-            href="https://www.espacooliverbeauty.com.br/" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="block rounded-2xl shadow-lg transition-transform duration-300 hover:scale-105 overflow-hidden"
-          >
-            <div 
-              className="relative h-48"
-              style={{
-                backgroundImage: `url('/images/card_imagem_mariana_espacobeauty.webp')`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-              }}
-            >
-              <div className="absolute inset-0 bg-black/50 rounded-2xl"></div>
-              <div className="relative z-10 flex flex-col items-center justify-center h-full p-6 text-center">
-                <h3 className="text-2xl font-bold mb-3 text-white">Conheça o Espaço Beauty</h3>
-                <p className="text-white">Veja fotos e saiba mais sobre nosso ambiente.</p>
-              </div>
-            </div>
-          </a>
-
           {/* Card 4 */}
           <a 
             href="https://www.mariananails.com.br/" 

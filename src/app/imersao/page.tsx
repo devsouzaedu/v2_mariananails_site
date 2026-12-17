@@ -132,7 +132,7 @@ export default function ImersaoPage() {
                     {/* Subtítulo Editorial */}
                     <p className="text-sm sm:text-base text-[#CFC5BB] leading-relaxed max-w-md mx-auto mb-6 font-[family-name:var(--font-inter-imersao)]">
                         Uma imersão presencial exclusiva com{" "}
-                        <strong className="text-[#FAF6F0] font-semibold">Mariana Nails &amp; Gilmara Oliver</strong>{" "}
+                        <strong className="text-[#FAF6F0] font-semibold">Mariana Nails</strong>{" "}
                         (Domingo e Segunda) com acompanhamento próximo, prática real, material e certificado inclusos — por{" "}
                         <strong className="text-[#FAF6F0] font-semibold">R$ {INVESTIMENTO}</strong>.
                     </p>
@@ -388,13 +388,13 @@ export default function ImersaoPage() {
                         </div>
                     </div>
 
-                    {/* Sobre as Instrutoras */}
+                    {/* Sobre a Instrutora */}
                     <div className="mt-16 max-w-2xl mx-auto">
                         <div className="bg-[#1E1712] border border-[#3B2E24] rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 shadow-lg">
                             <div className="relative w-40 sm:w-44 aspect-square flex-shrink-0 rounded-2xl overflow-hidden border border-[#564436] bg-[radial-gradient(circle_at_center,rgba(196,154,116,0.22)_0%,#140F0B_75%)]">
                                 <Image
                                     src="/images/mariana_site.png"
-                                    alt="Mariana Nails e Gilmara Oliver"
+                                    alt="Mariana Nails"
                                     width={320}
                                     height={320}
                                     className="w-full h-full object-cover"
@@ -404,19 +404,19 @@ export default function ImersaoPage() {
                             </div>
                             <div className="text-center sm:text-left">
                                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C9AA8E] mb-1.5 font-[family-name:var(--font-inter-imersao)]">
-                                    — SUAS INSTRUTORAS
+                                    — SUA INSTRUTORA
                                 </p>
                                 <h3 className="font-[family-name:var(--font-playfair-imersao)] text-2xl sm:text-3xl font-semibold text-[#FAF6F0] mb-3">
-                                    Mariana Nails &amp;{" "}
-                                    <span className="italic font-medium text-[#C9AA8E]">Gilmara Oliver</span>
+                                    Quem é{" "}
+                                    <span className="italic font-medium text-[#C9AA8E]">Mariana Nails?</span>
                                 </h3>
                                 <p className="text-[#CFC5BB] leading-relaxed text-sm mb-3 font-[family-name:var(--font-inter-imersao)]">
-                                    Especialistas em Nail Design com mais de{" "}
-                                    <strong className="text-[#FAF6F0] font-semibold">8 anos de experiência</strong>. Juntas, já
-                                    formaram mais de 500 alunas que hoje faturam de R$ 3.000 a R$ 10.000 por mês trabalhando com unhas.
+                                    Especialista em Nail Design com mais de{" "}
+                                    <strong className="text-[#FAF6F0] font-semibold">8 anos de experiência</strong>. Já
+                                    formou mais de 500 alunas que hoje faturam de R$ 3.000 a R$ 10.000 por mês trabalhando com unhas.
                                 </p>
                                 <p className="text-[#BFB5AB] leading-relaxed text-xs sm:text-sm font-[family-name:var(--font-inter-imersao)]">
-                                    Conhecidas pelas técnicas práticas e resultados rápidos, Mariana e Gilmara desenharam essa imersão
+                                    Conhecida pelas técnicas práticas e resultados rápidos, Mariana desenhou essa imersão
                                     VIP de 2 dias para elevar seu padrão técnico e posicionamento no mercado.
                                 </p>
                             </div>

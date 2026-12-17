@@ -120,8 +120,8 @@ export default function CursoNailDesignerBarueriPage() {
             {/* Font Awesome CDN */}
             <Head>
                 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-                <title>Curso Presencial Nail Designer em Barueri | Imersão Mariana Nails & Gilmara Oliver</title>
-                <meta name="description" content="Aprenda Nail Design do zero ao profissional na imersão presencial em Barueri com Mariana Nails e Gilmara Oliver. 2 dias intensivos de prática." />
+                <title>Curso Presencial Nail Designer em Barueri | Imersão Mariana Nails</title>
+                <meta name="description" content="Aprenda Nail Design do zero ao profissional na imersão presencial em Barueri com Mariana Nails. 2 dias intensivos de prática." />
             </Head>
 
             <div className="min-h-screen bg-[#0a0a0a] text-white font-[family-name:var(--font-poppins)]">
@@ -143,7 +143,7 @@ export default function CursoNailDesignerBarueriPage() {
                                 <span className="text-4xl md:text-6xl bg-gradient-to-r from-[#D4AF37] via-[#F4E4BC] to-[#D4AF37] bg-clip-text text-transparent">Nail Designer</span>
                             </h1>
                             <p className="text-gray-400 text-base md:text-xl tracking-wider font-[family-name:var(--font-poppins)]">
-                                Com <strong className="text-white">Mariana Nails</strong> & <strong className="text-white">Gilmara Oliver</strong>
+                                Com <strong className="text-white">Mariana Nails</strong>
                             </p>
                         </div>
 
@@ -356,7 +356,7 @@ export default function CursoNailDesignerBarueriPage() {
                                 <h3 className="text-2xl font-black text-white mb-1 font-[family-name:var(--font-montserrat)]">
                                     Imersão <span className="bg-gradient-to-r from-[#D4AF37] via-[#F4E4BC] to-[#D4AF37] bg-clip-text text-transparent">Nail Designer</span>
                                 </h3>
-                                <p className="text-white/90 font-medium text-sm uppercase tracking-wider">Mariana Nails & Gilmara Oliver</p>
+                                <p className="text-white/90 font-medium text-sm uppercase tracking-wider">Mariana Nails</p>
                             </div>
 
                             <div className="p-6 md:p-8 text-center">
@@ -410,7 +410,7 @@ export default function CursoNailDesignerBarueriPage() {
                 <section className="py-12 px-4 bg-[#0a0a0a]">
                     <div className="max-w-4xl mx-auto">
                         <h2 className="text-2xl md:text-3xl font-bold text-center mb-10 text-white font-[family-name:var(--font-montserrat)]">
-                            Suas <span className="text-[#D4AF37]">Instrutoras</span>
+                            Sua <span className="text-[#D4AF37]">Instrutora</span>
                         </h2>
 
                         <div className="flex flex-col md:flex-row items-center gap-8 bg-gradient-to-br from-[#111] to-[#0a0a0a] border border-gray-800 rounded-2xl p-6 md:p-10">
@@ -426,13 +426,13 @@ export default function CursoNailDesignerBarueriPage() {
                                 />
                             </div>
                             <div className="text-center md:text-left">
-                                <h3 className="text-2xl font-bold text-[#D4AF37] mb-3 font-[family-name:var(--font-montserrat)]">Mariana Nails & Gilmara Oliver</h3>
+                                <h3 className="text-2xl font-bold text-[#D4AF37] mb-3 font-[family-name:var(--font-montserrat)]">Mariana Nails</h3>
                                 <p className="text-gray-300 leading-relaxed text-lg font-[family-name:var(--font-lora)] mb-4">
-                                    Especialistas em Nail Design com mais de <strong className="text-white">8 anos de experiência</strong>. Juntas, já formaram mais de 500 alunas
+                                    Especialista em Nail Design com mais de <strong className="text-white">8 anos de experiência</strong>. Já formou mais de 500 alunas
                                     que hoje faturam de R$ 3.000 a R$ 10.000 por mês trabalhando com unhas.
                                 </p>
                                 <p className="text-gray-400 leading-relaxed font-[family-name:var(--font-poppins)]">
-                                    Conhecidas por suas técnicas práticas e resultados rápidos, Mariana e Gilmara criaram essa imersão para transformar iniciantes em profissionais completas em apenas 2 dias.
+                                    Conhecida por suas técnicas práticas e resultados rápidos, Mariana criou essa imersão para transformar iniciantes em profissionais completas em apenas 2 dias.
                                 </p>
                             </div>
                         </div>
@@ -467,7 +467,7 @@ export default function CursoNailDesignerBarueriPage() {
                         <h3 className="text-2xl md:text-3xl font-black text-white mb-2 font-[family-name:var(--font-montserrat)]">
                             Imersão <span className="bg-gradient-to-r from-[#D4AF37] via-[#F4E4BC] to-[#D4AF37] bg-clip-text text-transparent">Nail Designer</span>
                         </h3>
-                        <p className="text-gray-400 mb-2 text-lg">Mariana Nails & Gilmara Oliver</p>
+                        <p className="text-gray-400 mb-2 text-lg">Mariana Nails</p>
                         <p className="text-white mb-6 text-lg font-bold">As vagas são limitadas e podem acabar a qualquer momento!</p>
                         <div className="space-y-4">
                             <CTAButton>

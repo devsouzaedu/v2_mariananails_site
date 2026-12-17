@@ -23,11 +23,11 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-    title: 'Imersão Presencial VIP Nail Designer | Mariana Nails & Gilmara Oliver',
+    title: 'Imersão Presencial VIP Nail Designer | Mariana Nails',
     description:
-        'Imersão presencial VIP de 2 dias em Barueri - SP com Mariana Nails e Gilmara Oliver. Domine alongamento, esmaltação em gel, nail art e precificação. Investimento: R$ 2.500,00.',
+        'Imersão presencial VIP de 2 dias em Barueri - SP com Mariana Nails. Domine alongamento, esmaltação em gel, nail art e precificação. Investimento: R$ 2.500,00.',
     openGraph: {
-        title: 'Imersão Presencial VIP Nail Designer | Mariana Nails & Gilmara Oliver',
+        title: 'Imersão Presencial VIP Nail Designer | Mariana Nails',
         description:
             '2 dias intensivos de imersão presencial VIP em Barueri - SP. Material e certificado inclusos. Investimento: R$ 2.500,00.',
         type: 'website',
