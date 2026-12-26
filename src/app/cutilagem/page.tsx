@@ -28,12 +28,80 @@ const ShieldIcon = () => (
     </svg>
 );
 
+const cutilagemJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'Course',
+            '@id': 'https://www.mariananails.com.br/cutilagem#course',
+            name: 'Manual de Cutilagem Avançada (Método MCA)',
+            alternateName: 'Método MCA — Formação em Cutilagem Avançada',
+            description:
+                'Formação prática e completa em cutilagem avançada com acesso vitalício e certificado (digital e para impressão): cutilagem com alicate (corte contínuo), cutilagem combinada (broca + alicate) e cutilagem com cera.',
+            url: 'https://www.mariananails.com.br/cutilagem',
+            inLanguage: 'pt-BR',
+            courseMode: 'online',
+            provider: {
+                '@type': 'Organization',
+                name: 'Mariana Nails',
+                url: 'https://www.mariananails.com.br',
+            },
+            instructor: {
+                '@type': 'Person',
+                name: 'Mariana Nails',
+                jobTitle: 'Instrutora Master de Nail Design',
+            },
+            offers: {
+                '@type': 'Offer',
+                price: '97.90',
+                priceCurrency: 'BRL',
+                availability: 'https://schema.org/InStock',
+                url: 'https://www.mariananails.com.br/cutilagem',
+            },
+        },
+        {
+            '@type': 'FAQPage',
+            '@id': 'https://www.mariananails.com.br/cutilagem#faq',
+            mainEntity: [
+                {
+                    '@type': 'Question',
+                    name: 'Serve para quem está começando do zero?',
+                    acceptedAnswer: {
+                        '@type': 'Answer',
+                        text: 'Sim. O Pilar 01 ensina do zero a anatomia da prega ungueal, o apoio da mão e o ângulo exato do alicate para você ganhar segurança sem machucar a cliente, mesmo que esteja nos primeiros atendimentos.',
+                    },
+                },
+                {
+                    '@type': 'Question',
+                    name: 'E se eu já cuticulo há algum tempo?',
+                    acceptedAnswer: {
+                        '@type': 'Answer',
+                        text: 'Se você já atende, vai corrigir vícios que causam picotes e bifes, além de dominar a cutilagem combinada (broca + alicate) e com cera para reduzir o tempo em mesa e elevar o nível da sua finalização.',
+                    },
+                },
+                {
+                    '@type': 'Question',
+                    name: 'Como funciona o acesso vitalício, certificado e garantia de 7 dias?',
+                    acceptedAnswer: {
+                        '@type': 'Answer',
+                        text: 'Assim que o pagamento for confirmado pela Hubla, você recebe acesso imediato e vitalício no seu e-mail e WhatsApp. Ao concluir, recebe certificado de conclusão em versão digital e versão para imprimir, além de 7 dias de garantia incondicional.',
+                    },
+                },
+            ],
+        },
+    ],
+};
+
 // ============================================
 // PÁGINA PRINCIPAL (Server Component)
 // ============================================
 export default function CutilagemLandingPage() {
     return (
         <div className="min-h-screen overflow-x-hidden bg-[#140F0B] text-[#FAF6F0] font-[family-name:var(--font-inter-cutilagem)]">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(cutilagemJsonLd) }}
+            />
             <link
                 rel="preload"
                 as="image"

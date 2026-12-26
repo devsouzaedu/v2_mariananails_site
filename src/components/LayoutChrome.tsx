@@ -16,7 +16,7 @@ const ISOLATED_EXACT_ROUTES = new Set([
   '/fature-4000-com-unhas-em-2025',
   '/curso_nail_design_do_zero_ao_profissional_mariana_nails',
   '/obrigado',
-  '/cutilagem-avancada',
+  '/molde-f1',
   '/cutilagem',
   '/obrigado-cutilagem',
   '/links',

@@ -88,6 +88,12 @@ export default function CursosPage() {
       subtitle: 'Curso Digital • Acesso Imediato',
     },
     {
+      imageSrc: '/images/unhas_mariananails_barueri (5).webp',
+      href: '/molde-f1',
+      title: 'Arquitetura do Molde F1',
+      subtitle: '4 Aulas Práticas + 1 E-book Bônus',
+    },
+    {
       imageSrc: '/images/smn_topo_link1.png',
       href: 'https://hub.la/r/St5rvAgOZLJUs03WOEzA',
       title: 'Sistema Mariana Nails',

@@ -10,7 +10,7 @@ const ROUTES: Array<{
     { path: '', changeFrequency: 'weekly', priority: 1.0 },
     { path: '/imersao', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/cutilagem', changeFrequency: 'weekly', priority: 0.9 },
-    { path: '/cutilagem-avancada', changeFrequency: 'weekly', priority: 0.8 },
+    { path: '/molde-f1', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/cursos', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/cursos/especializacao', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/curso-nail-designer-barueri-presencial-mariananails-', changeFrequency: 'weekly', priority: 0.8 },

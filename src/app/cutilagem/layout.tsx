@@ -24,14 +24,26 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-    title: 'Método MCA — Formação em Cutilagem Avançada | Mariana Nails',
-    description: 'Formação prática e completa em cutilagem avançada com acesso vitalício e certificado (digital e para impressão): domine corte contínuo, cutilagem combinada e com cera por 3x de R$ 34,74 (ou R$ 97,90 à vista).',
+    title: 'Manual de Cutilagem Avançada (Método MCA) | Mariana Nails',
+    description: 'Formação prática e completa no Manual de Cutilagem Avançada com acesso vitalício e certificado (digital e para impressão): domine corte contínuo, cutilagem combinada e com cera por 3x de R$ 34,74 (ou R$ 97,90 à vista).',
+    keywords: [
+        'Manual de Cutilagem Avançada',
+        'Método MCA',
+        'Curso de Cutilagem Avançada',
+        'Cutilagem Combinada',
+        'Cutilagem com Cera',
+        'Mariana Nails',
+    ],
+    alternates: {
+        canonical: 'https://www.mariananails.com.br/cutilagem',
+    },
     openGraph: {
-        title: 'Método MCA — Formação em Cutilagem Avançada | Mariana Nails',
+        title: 'Manual de Cutilagem Avançada (Método MCA) | Mariana Nails',
         description: 'Domine a cutilagem funda, limpa e sem cortes com acesso vitalício e certificado digital + versão para impressão. Acesso imediato por 3x de R$ 34,74 ou R$ 97,90 à vista.',
         type: 'website',
-        url: 'https://mariananails.com.br/cutilagem',
+        url: 'https://www.mariananails.com.br/cutilagem',
         locale: 'pt_BR',
+        siteName: 'Mariana Nails',
     },
 };
 
