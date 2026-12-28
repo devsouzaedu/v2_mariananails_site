@@ -28,7 +28,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
     title: 'Arquitetura do Molde F1 — Curso Online | Mariana Nails',
     description:
-        'Domine a Arquitetura do Molde F1 com Mariana Nails: 4 aulas práticas passo a passo + 1 e-book bônus para construir unhas com curvatura, simetria, apex perfeito e acabamento profissional.',
+        'Domine a Arquitetura do Molde F1 com Mariana Nails: 4 aulas práticas passo a passo + 1 e-book bônus para unhas com curvatura, apex e acabamento perfeito.',
     keywords: [
         'Arquitetura do Molde F1',
         'Curso Molde F1',

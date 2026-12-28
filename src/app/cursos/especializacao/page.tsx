@@ -5,7 +5,7 @@ import { whatsappLink } from '@/lib/whatsapp'
 
 export const metadata: Metadata = {
   title: 'Especializações em Nail Design | Mariana Nails',
-  description: 'Especializações em Nail Art, Nail Design, Alongamento em Fibra de Vidro e Molde F1 / Russo com a Mariana Nails. Fale pelo WhatsApp para consultar valores e disponibilidade.',
+  description: 'Especializações em Nail Art, Fibra de Vidro e Molde F1/Russo com a Mariana Nails. Fale pelo WhatsApp para consultar valores e vagas.',
 }
 
 const especializacoes = [

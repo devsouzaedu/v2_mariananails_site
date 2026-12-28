@@ -5,7 +5,7 @@ import { whatsappLink } from '@/lib/whatsapp'
 
 export const metadata: Metadata = {
   title: 'Serviços | Mariana Nails Studio - Santana de Parnaíba',
-  description: 'Alongamento em fibra de vidro e molde F1, nail art, banho de gel, esmaltação em gel, manicure, pedicure e spa dos pés e mãos no Mariana Nails Studio em Santana de Parnaíba.',
+  description: 'Alongamento em fibra e molde F1, nail art, banho de gel, esmaltação em gel, manicure, pedicure e spa dos pés no Mariana Nails Studio.',
 }
 
 const servicos = [

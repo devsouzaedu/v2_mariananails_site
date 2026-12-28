@@ -25,7 +25,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
     title: 'Manual de Cutilagem Avançada (Método MCA) | Mariana Nails',
-    description: 'Formação prática e completa no Manual de Cutilagem Avançada com acesso vitalício e certificado (digital e para impressão): domine corte contínuo, cutilagem combinada e com cera por 3x de R$ 34,74 (ou R$ 97,90 à vista).',
+    description: 'Manual de Cutilagem Avançada (MCA): domine corte contínuo, combinada e com cera com acesso vitalício e certificado por 3x de R$ 34,74 ou R$ 97,90 à vista.',
     keywords: [
         'Manual de Cutilagem Avançada',
         'Método MCA',

@@ -8,8 +8,8 @@ import WhatsAppIcon from '@/components/WhatsAppIcon';
 // METADADOS DE SEO
 // ============================================
 export const metadata: Metadata = {
-  title: 'Mariana Nails Studio | Santana de Parnaíba - Alongamento, Manicure e Cursos',
-  description: 'Visite o Mariana Nails Studio em Santana de Parnaíba. Alongamento premium de unhas (fibra e molde F1), manicure tradicional, spa dos pés e mãos com Mariana e Simone. Cursos presenciais VIP.',
+  title: 'Mariana Nails Studio | Alongamento, Manicure e Cursos VIP',
+  description: 'Visite o Mariana Nails Studio em Santana de Parnaíba: alongamento em fibra e molde F1, manicure, spa dos pés e mãos e cursos presenciais VIP.',
   openGraph: {
     title: 'Mariana Nails Studio | Alongamento, Manicure e Cursos em Santana de Parnaíba',
     description: 'Espaço exclusivo Mariana Nails Studio. Atendimento com Mariana e Simone. Alongamentos premium, esmaltação em gel, spa dos pés e das mãos. Formação VIP de Nail Designer com a Mariana.',

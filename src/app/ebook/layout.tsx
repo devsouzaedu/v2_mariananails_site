@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import WhatsAppButton from '@/components/WhatsAppButton';
 
 export const metadata: Metadata = {
-  title: 'Guia de Ouro da Nail Designer Profissional - Download Gratuito | Mariana Nails',
+  title: 'Guia de Ouro da Nail Designer — E-book Grátis | Mariana Nails',
   description: 'Baixe gratuitamente o Guia de Ouro da Nail Designer Profissional com dicas exclusivas para profissionais de nail design. Conteúdo exclusivo da Mariana Nails.',
   keywords: 'nail design, ebook gratuito, guia nail designer, dicas unhas, curso nail art, mariana nails, barueri, alphaville',
   openGraph: {
