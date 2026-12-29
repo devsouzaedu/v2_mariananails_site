@@ -258,7 +258,7 @@ export default function MoldeF1Page() {
                         {/* Card com Foto de Resultado + Overlay Editorial */}
                         <div className="relative max-w-sm mx-auto mt-7 rounded-2xl overflow-hidden border border-[#D8C8B8] shadow-xl">
                             <Image
-                                src="/images/fotos_molde_f1_curso_melhor_curso_online_molde_f1_arquitetura_molde_f1_mariananailsz (2).jpeg"
+                                src="/images/fotos_molde_f1_curso_melhor_curso_online_molde_f1_arquitetura_molde_f1_mariananailsz (8).jpeg"
                                 alt="Resultado de alongamento com Arquitetura do Molde F1 por Mariana Nails"
                                 width={480}
                                 height={600}
