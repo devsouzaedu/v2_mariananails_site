@@ -50,7 +50,7 @@ export const metadata: Metadata = {
         siteName: 'Mariana Nails',
         images: [
             {
-                url: 'https://www.mariananails.com.br/images/unhas_mariananails_barueri%20(5).webp',
+                url: '/og/molde-f1.jpg',
                 width: 1200,
                 height: 630,
                 alt: 'Arquitetura do Molde F1 — Mariana Nails',
@@ -62,6 +62,14 @@ export const metadata: Metadata = {
         title: 'Arquitetura do Molde F1 — Curso Online | Mariana Nails',
         description:
             '4 aulas práticas + 1 e-book bônus para dominar o alongamento no Molde F1 com Mariana Nails.',
+        images: [
+            {
+                url: '/og/molde-f1.jpg',
+                width: 1200,
+                height: 630,
+                alt: 'Arquitetura do Molde F1 — Mariana Nails',
+            },
+        ],
     },
 };
 

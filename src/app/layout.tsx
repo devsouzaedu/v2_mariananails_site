@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Script from 'next/script';
 import {
   PT_Sans,
@@ -81,6 +82,10 @@ const lora = Lora({
   display: 'swap',
   preload: false,
 });
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://www.mariananails.com.br'),
+};
 
 export default function RootLayout({
   children,
