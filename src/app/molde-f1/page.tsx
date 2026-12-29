@@ -28,22 +28,22 @@ const FAQS = [
     {
         pergunta: 'O que está incluído no curso Arquitetura do Molde F1?',
         resposta:
-            'O curso Arquitetura do Molde F1 da Mariana Nails inclui 4 aulas práticas completas e objetivas em vídeo, além de 1 e-book bônus exclusivo para consulta rápida em mesa.',
+            'Você recebe acesso às 4 aulas práticas em vídeo, direto ao ponto, mostrando toda a execução passo a passo na bancada, além de 1 e-book bônus exclusivo (Guia Rápido de Arquitetura no Molde F1) para consulta rápida na sua mesa.',
     },
     {
-        pergunta: 'O curso Arquitetura do Molde F1 é online? Como recebo o acesso?',
+        pergunta: 'Qual é o formato do curso e como recebo o acesso?',
         resposta:
-            'Sim, o curso é 100% online. Logo após a confirmação do pagamento pela Hubla, você recebe acesso imediato no seu e-mail e WhatsApp para assistir às 4 aulas práticas e baixar o e-book bônus.',
+            'O curso é 100% online, com aulas gravadas para você assistir pelo celular ou computador, no seu ritmo. Assim que o pagamento é confirmado pela Hubla, o acesso às 4 aulas práticas e ao e-book bônus chega imediatamente no seu e-mail e WhatsApp.',
     },
     {
-        pergunta: 'Para quem o curso Arquitetura do Molde F1 é indicado?',
+        pergunta: 'Preciso já saber trabalhar com unhas para fazer o curso?',
         resposta:
-            'É indicado tanto para nail designers iniciantes que desejam aprender a técnica do Molde F1 com base arquitetônica correta quanto para profissionais que já atendem e querem eliminar degraus na cutícula, bolhas e descolamentos.',
+            'Não necessariamente, mas quem já atende aproveita ainda mais rápido. O método serve tanto para quem está começando no Molde F1 e quer aprender com a base arquitetônica certa quanto para nail designers que já atendem e querem eliminar degraus na cutícula, bolhas, descolamentos e excesso de lixamento.',
     },
     {
-        pergunta: 'Quem é a instrutora do curso?',
+        pergunta: 'Quem é a instrutora e terei suporte para dúvidas?',
         resposta:
-            'A instrutora é Mariana Nails, instrutora Master especialista em nail design, fibra de vidro, Molde F1, Molde Russo e cutilagem avançada, com mais de 8 anos de prática e mais de 500 alunas formadas.',
+            'A instrutora é Mariana Nails, instrutora Master especialista em nail design, fibra de vidro, Molde F1, Molde Russo e cutilagem avançada, com mais de 8 anos de bancada e mais de 500 alunas formadas. Você também conta com canal de suporte via WhatsApp.',
     },
 ];
 
@@ -189,21 +189,21 @@ export default function MoldeF1Page() {
                         Domine a{" "}
                         <span className="italic font-medium text-[#C9AA8E]">Arquitetura</span>
                         <br />
-                        do <span className="italic font-medium text-[#C9AA8E]">Molde F1</span> com acabamento de{" "}
-                        <span className="italic font-medium text-[#C9AA8E]">salão.</span>
+                        do <span className="italic font-medium text-[#C9AA8E]">Molde F1</span> com acoplagem{" "}
+                        <span className="italic font-medium text-[#C9AA8E]">perfeita.</span>
                     </h1>
 
                     {/* Subtítulo Editorial */}
                     <p className="text-sm sm:text-base text-[#CFC5BB] leading-relaxed max-w-md mx-auto mb-6 font-[family-name:var(--font-inter-molde-f1)]">
-                        Aprenda o passo a passo completo em{" "}
-                        <strong className="text-[#FAF6F0] font-semibold">4 aulas práticas + 1 e-book bônus</strong>{" "}
-                        para construir alongamentos com curvatura simétrica, apex perfeito, zero bolhas e sem degrau na área da cutícula.
+                        Aprenda na prática em{" "}
+                        <strong className="text-[#FAF6F0] font-semibold">4 aulas diretas ao ponto + 1 e-book bônus</strong>{" "}
+                        como entregar acoplagem rente à cutícula, trabalho limpo e acabamento natural — sem depender da lixa para corrigir.
                     </p>
 
                     {/* CTA Principal */}
                     <div className="w-full max-w-md mx-auto">
                         <CTAButtonWithParams location="hero">
-                            QUERO DOMINAR O MOLDE F1
+                            QUERO APRENDER A ACOPLAGEM PERFEITA
                         </CTAButtonWithParams>
                         <p className="text-[11px] sm:text-xs text-[#9D9287] mt-3 font-[family-name:var(--font-inter-molde-f1)]">
                             Pagamento seguro pela Hubla • Acesso imediato às 4 aulas práticas + e-book bônus
@@ -240,19 +240,19 @@ export default function MoldeF1Page() {
                     {/* Dor / Problema + Prova Visual */}
                     <div className="max-w-xl mx-auto text-center">
                         <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#7B6554] font-[family-name:var(--font-inter-molde-f1)]">
-                            — ESTRUTURA &amp; PRECISÃO
+                            — ACOPLAGEM &amp; TRABALHO LIMPO
                         </p>
 
                         <h2 className="font-[family-name:var(--font-playfair-molde-f1)] text-3xl sm:text-4xl font-semibold leading-[1.14] text-[#1A1410] mt-3 mb-4">
-                            Se errar na arquitetura do Molde F1,{" "}
+                            Se errar na acoplagem do Molde F1,{" "}
                             <span className="italic font-medium text-[#9E7B5F]">
-                                a unha descola e perde simetria.
+                                a unha descola e vira horas de lixa.
                             </span>
                         </h2>
 
                         <p className="text-[#4E4239] text-sm sm:text-base leading-relaxed font-[family-name:var(--font-inter-molde-f1)]">
-                            Quando o molde é escolhido no tamanho errado ou o controle de produto falha, sobra degrau na cutícula,
-                            aparecem bolhas e você perde horas lixando para tentar corrigir o formato na mesa.
+                            Quando o molde não encaixa rente ou o controle de produto falha, sobra degrau na cutícula,
+                            aparecem bolhas e você perde tempo tentando corrigir na lixa o que já deveria sair limpo do molde.
                         </p>
 
                         {/* Card com Foto de Resultado + Overlay Editorial */}
@@ -268,12 +268,60 @@ export default function MoldeF1Page() {
                             />
                             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#140F0B]/95 via-[#140F0B]/60 to-transparent p-5 text-left">
                                 <p className="font-[family-name:var(--font-playfair-molde-f1)] italic text-3xl sm:text-4xl font-medium text-[#FAF6F0] leading-none mb-1.5">
-                                    Curvatura &amp; simetria
+                                    Acoplagem &amp; naturalidade
                                 </p>
                                 <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#D8BFA8] font-[family-name:var(--font-inter-molde-f1)]">
-                                    ZERO DEGRAU • ACABAMENTO DE ALTO PADRÃO
+                                    TRABALHO LIMPO • ZERO DEGRAU NA CUTÍCULA
                                 </p>
                             </div>
+                        </div>
+                    </div>
+
+                    {/* Fotos reais das aulas */}
+                    <div className="mt-10 max-w-3xl mx-auto">
+                        <div className="text-center mb-5">
+                            <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#7B6554] font-[family-name:var(--font-inter-molde-f1)]">
+                                — FOTOS REAIS DAS AULAS
+                            </p>
+                            <p className="font-[family-name:var(--font-playfair-molde-f1)] text-xl sm:text-2xl font-semibold text-[#1A1410] mt-1.5">
+                                Esse é o <span className="italic font-medium text-[#9E7B5F]">acabamento</span> que você vai entregar
+                            </p>
+                        </div>
+
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                            {[
+                                {
+                                    src: '/images/fotos_molde_f1_curso_melhor_curso_online_molde_f1_arquitetura_molde_f1_mariananailsz (1).jpeg',
+                                    alt: 'Resultado real de alongamento no Molde F1 - Mariana Nails',
+                                },
+                                {
+                                    src: '/images/fotos_molde_f1_curso_melhor_curso_online_molde_f1_arquitetura_molde_f1_mariananailsz (2).jpeg',
+                                    alt: 'Acoplagem rente à cutícula no Molde F1 - Mariana Nails',
+                                },
+                                {
+                                    src: '/images/fotos_molde_f1_curso_melhor_curso_online_molde_f1_arquitetura_molde_f1_mariananailsz (4).jpeg',
+                                    alt: 'Acabamento natural e trabalho limpo no Molde F1 - Mariana Nails',
+                                },
+                                {
+                                    src: '/images/fotos_molde_f1_curso_melhor_curso_online_molde_f1_arquitetura_molde_f1_mariananailsz (8).jpeg',
+                                    alt: 'Estrutura firme e curvatura simétrica no Molde F1 - Mariana Nails',
+                                },
+                            ].map((photo) => (
+                                <div
+                                    key={photo.src}
+                                    className="rounded-2xl overflow-hidden border border-[#D8C8B8] shadow-md bg-white"
+                                >
+                                    <Image
+                                        src={photo.src}
+                                        alt={photo.alt}
+                                        width={400}
+                                        height={500}
+                                        className="w-full aspect-[4/5] object-cover"
+                                        loading="lazy"
+                                        sizes="(max-width: 640px) 45vw, 180px"
+                                    />
+                                </div>
+                            ))}
                         </div>
                     </div>
 
@@ -285,8 +333,8 @@ export default function MoldeF1Page() {
                                     — NA PRÁTICA DA MESA
                                 </p>
                                 <h2 className="font-[family-name:var(--font-playfair-molde-f1)] text-2xl sm:text-3xl font-semibold leading-[1.15] text-[#1A1410] mt-2.5">
-                                    O que muda na sua rotina com a{" "}
-                                    <span className="italic font-medium text-[#9E7B5F]">Arquitetura do Molde F1</span>
+                                    Trabalho limpo é o resultado de quem{" "}
+                                    <span className="italic font-medium text-[#9E7B5F]">domina a técnica</span>
                                 </h2>
                             </div>
 
@@ -298,19 +346,19 @@ export default function MoldeF1Page() {
                                     <ul className="space-y-2.5 text-xs sm:text-sm text-[#5C4E44] font-[family-name:var(--font-inter-molde-f1)]">
                                         <li className="flex items-start gap-2.5">
                                             <span className="text-[#E11D48] font-bold mt-0.5" aria-hidden="true">✕</span>
-                                            <span>Descolamento lateral e infiltrações com poucos dias</span>
+                                            <span>Acoplagem afastada ou com degrau aparente na área da cutícula</span>
                                         </li>
                                         <li className="flex items-start gap-2.5">
                                             <span className="text-[#E11D48] font-bold mt-0.5" aria-hidden="true">✕</span>
-                                            <span>Degrau aparente na área da cutícula e bolhas de ar</span>
+                                            <span>Excesso de produto e horas perdidas tentando corrigir na lixa</span>
                                         </li>
                                         <li className="flex items-start gap-2.5">
                                             <span className="text-[#E11D48] font-bold mt-0.5" aria-hidden="true">✕</span>
-                                            <span>Excesso de produto e muito tempo perdido no lixamento</span>
+                                            <span>Bolhas de ar, descolamento lateral e infiltrações precoces</span>
                                         </li>
                                         <li className="flex items-start gap-2.5">
                                             <span className="text-[#E11D48] font-bold mt-0.5" aria-hidden="true">✕</span>
-                                            <span>Unhas sem ponto de tensão (apex) e sem simetria</span>
+                                            <span>Estrutura frágil que não se mantém bonita até a manutenção</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -322,19 +370,19 @@ export default function MoldeF1Page() {
                                     <ul className="space-y-2.5 text-xs sm:text-sm text-[#EAE0D5] font-[family-name:var(--font-inter-molde-f1)]">
                                         <li className="flex items-start gap-2.5">
                                             <span className="text-[#4ADE80] font-bold mt-0.5" aria-hidden="true">✓</span>
-                                            <span>Escolha exata do molde e preparação de máxima aderência</span>
+                                            <span>Acoplagem rente à cutícula com acabamento natural e sem degrau</span>
                                         </li>
                                         <li className="flex items-start gap-2.5">
                                             <span className="text-[#4ADE80] font-bold mt-0.5" aria-hidden="true">✓</span>
-                                            <span>Nivelamento limpo na cutícula sem degrau e sem bolhas</span>
+                                            <span>Controle preciso de produto sem depender da lixa para corrigir</span>
                                         </li>
                                         <li className="flex items-start gap-2.5">
                                             <span className="text-[#4ADE80] font-bold mt-0.5" aria-hidden="true">✓</span>
-                                            <span>Controle de produto para lixamento técnico mínimo</span>
+                                            <span>Encaixe exato do molde e preparação para máxima aderência</span>
                                         </li>
                                         <li className="flex items-start gap-2.5">
                                             <span className="text-[#4ADE80] font-bold mt-0.5" aria-hidden="true">✓</span>
-                                            <span>Curvatura, apex resistente e acabamento natural de salão</span>
+                                            <span>Estrutura firme, curvatura simétrica e resultado intacto até a manutenção</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -343,19 +391,19 @@ export default function MoldeF1Page() {
 
                         <div className="text-center">
                             <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#7B6554] font-[family-name:var(--font-inter-molde-f1)]">
-                                — RESULTADOS COMPROVADOS
+                                — QUEM JÁ APRENDEU COM A MARIANA
                             </p>
 
                             <h2 className="font-[family-name:var(--font-playfair-molde-f1)] text-3xl sm:text-4xl font-semibold leading-[1.14] text-[#1A1410] mt-3 mb-3">
-                                O que{" "}
+                                O trabalho que as{" "}
                                 <span className="italic font-medium text-[#9E7B5F]">
-                                    nossas alunas
+                                    clientes reconhecem
                                 </span>{" "}
-                                falam na prática?
+                                de longe
                             </h2>
 
                             <p className="text-[#4E4239] text-sm sm:text-base max-w-md mx-auto mb-8 font-[family-name:var(--font-inter-molde-f1)]">
-                                De iniciantes a profissionais que já atendiam em mesa: confira relatos reais enviados no WhatsApp após aplicarem o método da Mariana Nails:
+                                Mensagens reais que as alunas mandaram no WhatsApp depois de colocar a técnica da Mariana Nails em prática na mesa:
                             </p>
                         </div>
 
@@ -418,11 +466,11 @@ export default function MoldeF1Page() {
 
                         <div className="bg-[#1E1712] border border-[#3B2E24] rounded-2xl p-6 sm:p-8 text-left max-w-2xl mx-auto shadow-lg">
                             <ul className="space-y-4">
-                                <CheckItem>Escolher a numeração certa do Molde F1 para cada dedo sem folgas nem aperto</CheckItem>
-                                <CheckItem>Preparar a lâmina natural com segurança para evitar descolamentos e infiltrações</CheckItem>
-                                <CheckItem>Controlar a quantidade de produto, construir apex resistente e eliminar bolhas</CheckItem>
-                                <CheckItem>Fazer o desmolde limpo e nivelar a área da cutícula sem degrau</CheckItem>
-                                <CheckItem>Entregar alongamentos simétricos com acabamento profissional e menos tempo de lixamento</CheckItem>
+                                <CheckItem>Dominar a acoplagem rente à cutícula com acabamento natural e zero degrau</CheckItem>
+                                <CheckItem>Escolher a numeração exata do Molde F1 para cada dedo sem folgas nem aperto</CheckItem>
+                                <CheckItem>Preparar a lâmina natural com segurança para evitar descolamentos até a manutenção</CheckItem>
+                                <CheckItem>Controlar o produto dentro do molde para construir apex firme sem depender da lixa</CheckItem>
+                                <CheckItem>Entregar um trabalho limpo, simétrico e mais rápido direto na sua mesa</CheckItem>
                             </ul>
                         </div>
                     </div>
@@ -458,7 +506,7 @@ export default function MoldeF1Page() {
                             <div className="bg-[#1E1712] border border-[#C9AA8E]/45 rounded-2xl p-4 sm:p-5 flex items-center gap-4 sm:gap-5 shadow-lg">
                                 <div className="relative w-[84px] sm:w-[96px] aspect-[4/5] flex-shrink-0 rounded-xl overflow-hidden border border-white/10 shadow-md">
                                     <Image
-                                        src="/images/capa_apostila_AMF1.png"
+                                        src="/images/ebook_arquitetura.png"
                                         alt="E-book Bônus: Guia Rápido de Arquitetura no Molde F1"
                                         fill
                                         className="object-cover"
@@ -506,7 +554,7 @@ export default function MoldeF1Page() {
                         {/* Bloco Dramático de Acesso / CTA */}
                         <div className="max-w-md mx-auto text-center mt-12">
                             <p className="font-[family-name:var(--font-playfair-molde-f1)] text-xl sm:text-2xl text-[#D6CEC5] leading-snug">
-                                Comece hoje mesmo a dominar a Arquitetura do Molde F1:
+                                Seu próximo passo para uma acoplagem perfeita:
                             </p>
                             <div className="my-2">
                                 <span className="font-[family-name:var(--font-playfair-molde-f1)] italic font-bold text-4xl sm:text-5xl tracking-tight bg-gradient-to-b from-[#FAF6F0] via-[#E5CEB8] to-[#B59272] bg-clip-text text-transparent">
@@ -514,11 +562,11 @@ export default function MoldeF1Page() {
                                 </span>
                             </div>
                             <p className="text-sm sm:text-base font-medium text-[#CFC5BB] mb-6 font-[family-name:var(--font-inter-molde-f1)]">
-                                4 aulas práticas em vídeo + 1 e-book bônus liberados logo após a confirmação
+                                4 aulas práticas direto ao ponto + 1 e-book bônus liberados logo após a confirmação
                             </p>
 
                             <CTAButtonWithParams location="pricing">
-                                GARANTIR MINHA VAGA AGORA
+                                QUERO MINHA ACOPLAGEM PERFEITA
                             </CTAButtonWithParams>
 
                             <div className="flex items-center justify-center gap-2 text-[#CFC5BB] text-xs mt-4 font-[family-name:var(--font-inter-molde-f1)]">
@@ -544,20 +592,20 @@ export default function MoldeF1Page() {
                             </div>
                             <div className="text-center sm:text-left">
                                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C9AA8E] mb-1.5 font-[family-name:var(--font-inter-molde-f1)]">
-                                    — SUA INSTRUTORA
+                                    — QUEM TE ENSINA
                                 </p>
                                 <h3 className="font-[family-name:var(--font-playfair-molde-f1)] text-2xl sm:text-3xl font-semibold text-[#FAF6F0] mb-3">
-                                    Quem é{" "}
-                                    <span className="italic font-medium text-[#C9AA8E]">Mariana Nails?</span>
+                                    Experiência de bancada com{" "}
+                                    <span className="italic font-medium text-[#C9AA8E]">Mariana Nails</span>
                                 </h3>
                                 <p className="text-[#CFC5BB] leading-relaxed text-sm mb-3 font-[family-name:var(--font-inter-molde-f1)]">
-                                    Instrutora Master especialista em nail design, alongamento na fibra de vidro,{" "}
-                                    <strong className="text-[#FAF6F0] font-semibold">Molde F1, Molde Russo e cutilagem avançada</strong>.
-                                    Mais de 8 anos de prática em mesa e mais de{" "}
+                                    Instrutora Master especialista em nail design, fibra de vidro,{" "}
+                                    <strong className="text-[#FAF6F0] font-semibold">Molde F1, Molde Russo e cutilagem avançada</strong>,
+                                    com mais de 8 anos de bancada e mais de{" "}
                                     <strong className="text-[#FAF6F0] font-semibold">500 alunas formadas</strong>.
                                 </p>
                                 <p className="text-[#BFB5AB] leading-relaxed text-xs sm:text-sm mb-4 font-[family-name:var(--font-inter-molde-f1)]">
-                                    Com método direto, aplicável e focado em resultado de salão, Mariana ensina os fundamentos exatos de arquitetura e controle de produto para você entregar alongamentos limpos, simétricos e duráveis.
+                                    Ajustei cada detalhe da técnica para entregar um trabalho limpo: acoplagem rente à cutícula, estrutura firme e acabamento natural que se mantém bonito até a manutenção — mostrando tudo na prática, sem esconder o processo.
                                 </p>
                                 <div className="grid grid-cols-3 gap-2 pt-3 border-t border-[#3B2E24] text-center sm:text-left">
                                     <div>
@@ -634,18 +682,18 @@ export default function MoldeF1Page() {
 
                     <div className="relative z-10">
                         <h2 className="font-[family-name:var(--font-playfair-molde-f1)] text-3xl sm:text-4xl font-semibold leading-[1.15] text-[#1A1410] mb-3">
-                            Nenhuma nail designer deveria{" "}
+                            Seu próximo nível no Molde F1 começa com{" "}
                             <span className="italic font-medium text-[#9E7B5F]">
-                                sofrer com descolamentos.
+                                um trabalho mais limpo.
                             </span>
                         </h2>
 
                         <p className="text-sm text-[#5C4E44] leading-relaxed mb-6 font-[family-name:var(--font-inter-molde-f1)]">
-                            Garanta agora seu acesso às 4 aulas práticas de Arquitetura do Molde F1 + 1 e-book bônus exclusivo para aplicar direto na sua mesa.
+                            Garanta agora seu acesso às 4 aulas práticas de Arquitetura do Molde F1 + 1 e-book bônus exclusivo e leve esse acabamento para a sua mesa.
                         </p>
 
                         <CTAButtonWithParams location="footer">
-                            ACESSAR ARQUITETURA DO MOLDE F1
+                            QUERO UM TRABALHO MAIS LIMPO
                         </CTAButtonWithParams>
 
                         <p className="text-[11px] text-[#6E5F53] mt-3 font-[family-name:var(--font-inter-molde-f1)]">
