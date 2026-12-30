@@ -5,6 +5,8 @@ import { generateEventId } from '@/lib/meta/metaIds';
 import { getMetaCookies, syncMetaFbcCookie } from '@/lib/meta/metaCookies';
 
 const CHECKOUT_URL = "https://pay.hubla.com.br/nmyzWHZYUaKMhf5eD3sP";
+const PRODUCT_VALUE = 97.90;
+const PRODUCT_CURRENCY = "BRL";
 const LEAD_STORAGE_KEY = "mn_lead_data";
 const REDIRECT_DELAY_MS = 500;
 
@@ -239,6 +241,8 @@ export function CheckoutModalProvider({ children }: { children: React.ReactNode 
                 fbc,
                 fbp,
             },
+            value: PRODUCT_VALUE,
+            currency: PRODUCT_CURRENCY,
         });
 
         // Construir URL final do checkout da Hubla
