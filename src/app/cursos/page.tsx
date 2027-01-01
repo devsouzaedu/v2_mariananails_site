@@ -88,7 +88,7 @@ export default function CursosPage() {
       subtitle: 'Curso Digital • Acesso Imediato',
     },
     {
-      imageSrc: '/images/unhas_mariananails_barueri (5).webp',
+      imageSrc: '/images/melhor_curso_de_molde_f1_mariananailsz.png',
       href: '/molde-f1',
       title: 'Arquitetura do Molde F1',
       subtitle: '4 Aulas Práticas + 1 E-book Bônus',
